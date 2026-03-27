@@ -1,0 +1,3325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMMTV Universe — Ships & Mascotas</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff6b9d;
+    --purple: #c084fc;
+    --blue: #60a5fa;
+    --yellow: #fbbf24;
+    --green: #34d399;
+    --orange: #fb923c;
+    --bg: #0f0a1e;
+    --surface: #1a1035;
+    --surface2: #241848;
+    --text: #f0e6ff;
+    --muted: #9370db;
+    --border: rgba(192,132,252,0.2);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(192,132,252,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(96,165,250,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(255,107,157,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index:0;
+  }
+
+  .stars {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+  }
+  .star {
+    position:absolute;
+    border-radius:50%;
+    background:#fff;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+    opacity:0;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:0;} 50%{opacity:var(--op,0.6);}
+  }
+
+  /* HEADER */
+  header {
+    position:relative;
+    z-index:10;
+    text-align:center;
+    padding: 60px 20px 40px;
+  }
+  .logo-badge {
+    display:inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #fff 0%, var(--purple) 50%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+    padding: 0 20px;
+    position:relative;
+    z-index:10;
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .tab-btn:hover { border-color: var(--purple); color: var(--purple); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 20px rgba(192,132,252,0.4);
+  }
+
+  /* SECTIONS */
+  .section { display:none; position:relative; z-index:5; }
+  .section.active { display:block; }
+
+  /* SHIP MATCHER */
+  .ship-intro {
+    text-align:center;
+    padding: 0 20px 40px;
+  }
+  .ship-intro h2 {
+    font-family:'Syne',sans-serif;
+    font-size:28px;
+    margin-bottom:12px;
+    color: var(--purple);
+  }
+  .ship-intro p { color:var(--muted); font-size:15px; max-width:500px; margin:0 auto; }
+
+  /* ── SHIP MATCHER – layout horizontal ── */
+  .ship-arena {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 16px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Row 1: drop zones + result side by side */
+  .ship-top-row {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  /* Actor pool */
+  .actor-pool {
+    width: 100%;
+  }
+  .pool-header {
+    font-family:'Syne',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:12px;
+    padding: 0 4px;
+  }
+  .search-box {
+    width:100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    color: var(--text);
+    font-family:'Nunito',sans-serif;
+    font-size:14px;
+    margin-bottom:12px;
+    outline:none;
+    transition: border-color 0.3s;
+  }
+  .search-box:focus { border-color: var(--purple); }
+  .search-box::placeholder { color: var(--muted); }
+
+  /* Actor grid — horizontal scroll on mobile */
+  .actor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--purple) transparent;
+  }
+
+  .actor-chip {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: grab;
+    transition: all 0.25s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .actor-chip:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(192,132,252,0.25);
+  }
+  .actor-chip.dragging {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  .actor-chip .zodiac-icon {
+    font-size:24px;
+    display:block;
+    margin-bottom:5px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+  .actor-chip .name {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .actor-chip .sign {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top:2px;
+  }
+  .actor-chip .ship-tag {
+    font-size: 9px;
+    font-weight:700;
+    color: var(--pink);
+    margin-top:3px;
+  }
+
+  /* ── 3D FLIP CARDS (drop zones) ── */
+  .drop-zones {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .flip-card {
+    width: 148px;
+    height: 190px;
+    perspective: 900px;
+    flex-shrink: 0;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 550ms cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+  .flip-card-inner.flipped { transform: rotateY(180deg); }
+
+  /* shared face styles */
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* FRONT — empty drop target */
+  .flip-front {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    cursor: pointer;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .flip-front.drag-over {
+    border-color: var(--purple);
+    background: rgba(192,132,252,0.08);
+    box-shadow: 0 0 28px rgba(192,132,252,0.25);
+  }
+  .flip-front-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .flip-front-hint {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.6;
+    opacity: 0.7;
+  }
+  .flip-front-icon { font-size: 28px; margin-bottom: 8px; opacity: 0.25; }
+
+  /* BACK — filled actor card */
+  .flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, #1e1040, #2a1660);
+    border: 2px solid transparent; /* will be set via JS */
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    padding: 14px 12px 10px;
+    gap: 6px;
+  }
+
+  /* shimmer sweep across back face */
+  .flip-back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.12) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: cardShimmer 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes cardShimmer {
+    0%   { transform: translateX(-120%); }
+    60%  { transform: translateX(220%); }
+    100% { transform: translateX(220%); }
+  }
+
+  .flip-back-emoji { font-size: 52px; line-height: 1; margin-bottom: 4px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+  .flip-back-name { font-family:'Syne',sans-serif; font-size: 13px; font-weight: 800; color:#fff; text-align:center; line-height:1.2; }
+  .flip-back-sign { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+  .flip-back-ship { font-size: 10px; font-weight: 700; color: var(--pink); margin-top: 4px; text-align:center; }
+  .flip-back-remove {
+    position: absolute;
+    top: 7px; right: 8px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+    font-size: 10px;
+    font-family: monospace;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    z-index: 2;
+  }
+  .flip-back-remove:hover { background: rgba(255,107,157,0.3); color: #fff; border-color: var(--pink); }
+
+  /* zodiac corner badge on back */
+  .flip-back-zodiac-badge {
+    position: absolute;
+    bottom: 8px; left: 10px;
+    font-size: 18px;
+    opacity: 0.5;
+  }
+
+  /* Plus sign between zones */
+  .dz-plus {
+    font-size:22px;
+    font-weight:900;
+    color:var(--purple);
+    flex-shrink:0;
+    line-height:1;
+  }
+
+  /* Action buttons column */
+  .match-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    justify-content: center;
+  }
+  .match-btn {
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border:none;
+    border-radius:14px;
+    color:white;
+    font-family:'Nunito',sans-serif;
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.3);
+    white-space: nowrap;
+  }
+  .match-btn:hover { transform:translateY(-2px); box-shadow: 0 8px 28px rgba(255,107,157,0.4); }
+  .match-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+  .match-btn.secondary {
+    background: var(--surface2);
+    box-shadow: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size:12px;
+  }
+  .match-btn.secondary:hover { border-color:var(--pink); color:var(--pink); transform:none; box-shadow:none; }
+
+  /* ── MASCOTA TILE UNLOCK SHIMMER ── */
+  .mascota-tile:not(.locked)::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.18) 50%, transparent);
+    transform: skewX(-15deg);
+    animation: mascotaShimmer 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes mascotaShimmer {
+    0%   { left: -60%; opacity: 0; }
+    10%  { opacity: 1; }
+    40%  { left: 130%; opacity: 1; }
+    41%  { opacity: 0; }
+    100% { left: 130%; opacity: 0; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Result panel */
+  .result-panel {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mascot-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mascot-card::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: radial-gradient(ellipse at center, rgba(192,132,252,0.1) 0%, transparent 70%);
+    pointer-events:none;
+  }
+
+  .mascot-placeholder {
+    color: var(--muted);
+  }
+  .mascot-placeholder .mascot-big-emoji { font-size:48px; display:block; margin-bottom:12px; opacity:0.3; }
+  .mascot-placeholder p { font-size:13px; line-height:1.7; }
+
+  .mascot-result { display:none; width:100%; }
+  .mascot-result.show { display:block; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popIn {
+    from { opacity:0; transform:scale(0.6) rotate(-5deg); }
+    to { opacity:1; transform:scale(1) rotate(0deg); }
+  }
+
+  .mascot-emoji-big { font-size:60px; display:block; margin-bottom:10px; }
+  .mascot-name {
+    font-family:'Syne',sans-serif;
+    font-size:22px;
+    font-weight:800;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:6px;
+  }
+  .mascot-ship-badge {
+    display:inline-block;
+    background: rgba(255,107,157,0.15);
+    border:1px solid rgba(255,107,157,0.3);
+    color:var(--pink);
+    font-size:11px;
+    font-weight:700;
+    padding:3px 12px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  .mascot-desc {
+    font-size:12px;
+    line-height:1.7;
+    color: rgba(240,230,255,0.8);
+    max-width:340px;
+    margin:0 auto 10px;
+  }
+  .mascot-birthday {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .mascot-parents {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+  .parent-tag {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:6px 12px;
+    font-size:11px;
+    font-weight:700;
+  }
+  .parent-tag .zodiac { font-size:16px; display:block; margin-bottom:2px; }
+
+  /* No match */
+  .no-match {
+    display:none;
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+  }
+  .no-match.show { display:block; animation: fadeIn 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .ship-top-row { flex-direction: column; }
+    .drop-zones { flex-direction: row; justify-content: center; }
+    .drop-zone { width: 130px; min-height: 140px; }
+    .match-actions { flex-direction: row; justify-content: center; }
+    .match-btn { flex: 1; text-align: center; }
+    .actor-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); max-height: 180px; }
+    .mascot-card { min-height: 160px; }
+  }
+
+  /* ACTOR INFO SECTION */
+  .actors-section { padding: 0 20px 60px; max-width:1400px; margin:0 auto; }
+  .section-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .section-header h2 {
+    font-family:'Syne',sans-serif;
+    font-size:24px;
+    color:var(--purple);
+  }
+  .filter-chips {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .filter-chip {
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .filter-chip:hover, .filter-chip.active {
+    border-color:var(--purple);
+    color:var(--text);
+    background:var(--surface2);
+  }
+
+  .actors-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .actor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .actor-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  }
+  .actor-card .card-top {
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:14px;
+  }
+  .actor-avatar {
+    width:56px;
+    height:56px;
+    border-radius:16px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    flex-shrink:0;
+  }
+  .actor-card-name {
+    font-family:'Syne',sans-serif;
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  .actor-card-realname {
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .actor-card-birth {
+    font-size:12px;
+    color:var(--muted);
+  }
+  .actor-card-desc {
+    font-size:13px;
+    color:rgba(240,230,255,0.7);
+    line-height:1.7;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.4s ease;
+  }
+  .actor-card.open .actor-card-desc { max-height:200px; }
+  .actor-card-badges {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .badge {
+    font-size:10px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:10px;
+    letter-spacing:0.5px;
+  }
+  .badge-ship { background:rgba(255,107,157,0.15); color:var(--pink); border:1px solid rgba(255,107,157,0.2); }
+  .badge-zodiac { background:rgba(192,132,252,0.15); color:var(--purple); border:1px solid rgba(192,132,252,0.2); }
+  .badge-group { background:rgba(96,165,250,0.15); color:var(--blue); border:1px solid rgba(96,165,250,0.2); }
+  
+  .expand-icon {
+    position:absolute;
+    bottom:16px;
+    right:16px;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:var(--surface2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    transition:transform 0.3s;
+    color:var(--muted);
+  }
+  .actor-card.open .expand-icon { transform:rotate(180deg); }
+
+  /* MASCOTAS SECTION */
+  .mascotas-section { padding:0 20px 60px; max-width:1400px; margin:0 auto; }
+  .mascotas-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap:16px;
+  }
+  .mascota-tile {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:28px 20px;
+    text-align:center;
+    cursor:pointer;
+    transition:all 0.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .mascota-tile:hover {
+    border-color:var(--pink);
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(255,107,157,0.2);
+  }
+  .mascota-tile .m-emoji { font-size:52px; display:block; margin-bottom:12px; }
+  .mascota-tile .m-name {
+    font-family:'Syne',sans-serif;
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:6px;
+    color:var(--text);
+  }
+  .mascota-tile .m-ship {
+    font-size:12px;
+    color:var(--pink);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .mascota-tile .m-bday {
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:12px;
+  }
+  .mascota-tile .m-desc {
+    font-size:12px;
+    line-height:1.7;
+    color:rgba(240,230,255,0.65);
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+    text-align:left;
+  }
+  .mascota-tile.open .m-desc { max-height:300px; }
+  .mascota-tile .m-status-badge {
+    display:inline-block;
+    font-size:10px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:10px;
+    margin-bottom:10px;
+  }
+
+  /* MASCOTAS ALBUM — unlock system */
+  .album-progress-wrap {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .album-progress-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .album-progress-text span { color: var(--purple); font-size: 18px; }
+  .album-progress-bar-outer {
+    width: 100%;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .album-progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 0 10px rgba(192,132,252,0.5);
+  }
+  .album-hint { font-size: 12px; color: var(--muted); }
+  .album-hint strong { color: var(--purple); }
+
+  /* Locked tile */
+  .mascota-tile.locked {
+    cursor: default;
+    border-color: rgba(147,112,219,0.1);
+    background: rgba(15,10,30,0.6);
+  }
+  .mascota-tile.locked:hover { border-color: rgba(147,112,219,0.18); transform: none; box-shadow: none; }
+  .lock-overlay { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:16px 8px; }
+  .lock-silhouette { font-size:44px; filter:blur(5px) brightness(0.08); display:block; margin-bottom:2px; }
+  .lock-icon { font-size:28px; opacity:0.25; }
+  .lock-label { font-size:11px; color:var(--muted); text-align:center; line-height:1.5; opacity:0.6; }
+
+  @keyframes unlockPop {
+    0%   { transform:scale(0.5) rotate(-8deg); opacity:0; }
+    60%  { transform:scale(1.12) rotate(2deg); opacity:1; }
+    100% { transform:scale(1) rotate(0deg); opacity:1; }
+  }
+  .mascota-tile.just-unlocked { animation:unlockPop 0.55s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+  /* ── GRAPH / ZODIAC SECTION ── */
+  .graph-section { padding: 0 20px 60px; max-width: 1400px; margin: 0 auto; }
+  .graph-header { margin-bottom: 20px; }
+  .graph-title { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:var(--purple); margin-bottom:6px; }
+  .graph-subtitle { font-size:13px; color:var(--muted); }
+
+  .graph-filters {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .gf-group { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .gf-label { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-right:4px; }
+  .gf-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.2s;
+  }
+  .gf-btn:hover { border-color:var(--purple); color:var(--purple); }
+  .gf-btn.active { background:rgba(192,132,252,0.15); border-color:var(--purple); color:var(--text); }
+  .gf-select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    outline: none;
+  }
+  .gf-select:focus { border-color: var(--purple); }
+
+  .graph-canvas-wrap {
+    position: relative;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: grab;
+  }
+  .graph-canvas-wrap:active { cursor: grabbing; }
+  #graphCanvas { display: block; width: 100%; }
+
+  .graph-tooltip {
+    position: absolute;
+    background: rgba(15,10,30,0.95);
+    border: 1px solid var(--purple);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 10;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .graph-tooltip.show { opacity: 1; }
+  .graph-tooltip .tt-emoji { font-size:20px; margin-right:6px; }
+  .graph-tooltip .tt-ship { color:var(--pink); font-size:11px; display:block; margin-top:3px; }
+  .graph-tooltip .tt-sign { color:var(--muted); font-size:11px; display:block; }
+
+  /* Profile panel */
+  .graph-profile {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+  }
+  .graph-profile-close {
+    position: absolute; top:14px; right:14px;
+    background: var(--surface2); border:1px solid var(--border);
+    color: var(--muted); width:30px; height:30px;
+    border-radius:50%; cursor:pointer; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s; font-family:monospace;
+  }
+  .graph-profile-close:hover { color:var(--text); border-color:var(--pink); }
+  .gp-top { display:flex; gap:16px; align-items:flex-start; margin-bottom:14px; }
+  .gp-avatar { width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg,var(--purple),var(--pink)); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; }
+  .gp-name { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; margin-bottom:3px; }
+  .gp-real { font-size:11px; color:var(--muted); margin-bottom:4px; }
+  .gp-birth { font-size:12px; color:var(--muted); }
+  .gp-badges { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .gp-desc { font-size:13px; line-height:1.75; color:rgba(240,230,255,0.75); }
+
+  /* Legend */
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CONFETTI */
+  .confetti-container {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    overflow:hidden;
+  }
+  .confetti-piece {
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:2px;
+    animation: confettiFall var(--dur,3s) ease-in forwards var(--delay,0s);
+    top:-20px;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity:1; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(var(--drift,0px)); opacity:0; }
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    backdrop-filter:blur(6px);
+  }
+  .modal-overlay.show { display:flex; }
+  .modal {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:40px;
+    max-width:500px;
+    width:100%;
+    max-height:80vh;
+    overflow-y:auto;
+    position:relative;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform:translateY(30px); opacity:0; }
+    to { transform:translateY(0); opacity:1; }
+  }
+  .modal-close {
+    position:absolute;
+    top:16px;
+    right:16px;
+    background:var(--surface2);
+    border:none;
+    color:var(--muted);
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.2s;
+  }
+  .modal-close:hover { color:var(--text); background:var(--border); }
+
+  /* SERIALS REC */
+  .series-section { padding:0 20px 60px; max-width:1000px; margin:0 auto; }
+  .series-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:16px;
+  }
+  .series-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
+    transition:all 0.3s;
+  }
+  .series-card:hover { border-color:var(--green); transform:translateY(-3px); }
+  .series-genre {
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--green);
+    margin-bottom:8px;
+  }
+  .series-title {
+    font-family:'Syne',sans-serif;
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:8px;
+    color:var(--text);
+  }
+  .series-actors { font-size:12px; color:var(--pink); font-weight:700; margin-bottom:8px; }
+  .series-desc { font-size:12px; color:rgba(240,230,255,0.65); line-height:1.7; }
+
+  @keyframes fadeIn {
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ── SHIP ROULETTE ── */
+  .roulette-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 16px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .roulette-btn {
+    position: relative;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899, #a855f7);
+    background-size: 300% 300%;
+    animation: rouletteGradient 3s ease infinite;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 28px rgba(236,72,153,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+  }
+  .roulette-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0s;
+  }
+  .roulette-btn:hover { transform: scale(1.04); box-shadow: 0 10px 36px rgba(236,72,153,0.6); }
+  .roulette-btn:hover::before { animation: shimmer 0.6s forwards; }
+  .roulette-btn:active { transform: scale(0.97); }
+  .roulette-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; animation: none; background: #6b21a8; }
+
+  @keyframes rouletteGradient {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(200%); }
+  }
+
+  /* Slot machine display */
+  .roulette-display {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 20px 20px;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .roulette-display.active { display: flex; }
+  .roulette-display::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(192,132,252,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .roulette-slots {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .roulette-slot {
+    flex: 1;
+    max-width: 200px;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 10px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .roulette-slot.spinning {
+    border-color: var(--purple);
+    box-shadow: 0 0 20px rgba(192,132,252,0.3);
+    animation: slotPulse 0.15s ease-in-out infinite alternate;
+  }
+  .roulette-slot.locked {
+    border-color: var(--pink);
+    box-shadow: 0 0 20px rgba(255,107,157,0.35);
+    animation: none;
+  }
+  @keyframes slotPulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.015); }
+  }
+
+  .slot-emoji {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 6px;
+    transition: transform 0.05s;
+  }
+  .slot-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .slot-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .roulette-vs {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--purple);
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  /* Lock icons */
+  .slot-lock {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .roulette-slot.locked .slot-lock { opacity: 1; }
+
+  .roulette-result-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Scanline overlay while spinning */
+  .roulette-scanline {
+    position: absolute;
+    left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(192,132,252,0.7), transparent);
+    top: 0;
+    animation: scanDown 0.4s linear infinite;
+    pointer-events: none;
+    display: none;
+  }
+  .roulette-display.spinning-active .roulette-scanline { display: block; }
+  @keyframes scanDown {
+    from { top: 0; }
+    to   { top: 100%; }
+  }
+
+  @keyframes rouletteShake {
+    0%,100% { transform: translateX(0); }
+    15%     { transform: translateX(-8px) rotate(-1deg); }
+    30%     { transform: translateX(8px) rotate(1deg); }
+    45%     { transform: translateX(-6px); }
+    60%     { transform: translateX(6px); }
+    75%     { transform: translateX(-3px); }
+  }
+
+  /* scroll styling */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--purple); border-radius:3px; }
+
+  /* Footer */
+  footer {
+    text-align:center;
+    padding:40px 20px;
+    color:var(--muted);
+    font-size:12px;
+    border-top:1px solid var(--border);
+    position:relative;
+    z-index:5;
+  }
+  footer a { color:var(--purple); text-decoration:none; }
+
+  /* MASCOTA POPUP MODAL */
+  .mascota-modal-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(5,2,15,0.85);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+  .mascota-modal-overlay.show { display:flex; animation: fadeInBg 0.3s ease; }
+  @keyframes fadeInBg { from{opacity:0;} to{opacity:1;} }
+
+  .mascota-modal-box {
+    background: linear-gradient(145deg, #1a1035, #241848);
+    border: 1px solid rgba(192,132,252,0.35);
+    border-radius: 32px;
+    padding: 50px 44px 44px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    text-align:center;
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(192,132,252,0.1);
+  }
+  .mascota-modal-close {
+    position:absolute;
+    top:18px;
+    right:18px;
+    background: rgba(192,132,252,0.15);
+    border: 1px solid rgba(192,132,252,0.25);
+    color: var(--muted);
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.2s;
+    font-family: monospace;
+  }
+  .mascota-modal-close:hover { color:var(--text); background:rgba(255,107,157,0.2); border-color:var(--pink); }
+  .mascota-modal-emoji { font-size:100px; display:block; margin-bottom:20px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .mascota-modal-name {
+    font-family:'Syne',sans-serif;
+    font-size:36px;
+    font-weight:800;
+    background:linear-gradient(135deg,var(--pink),var(--purple));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:10px;
+  }
+  .mascota-modal-ship {
+    display:inline-block;
+    background:rgba(255,107,157,0.12);
+    border:1px solid rgba(255,107,157,0.3);
+    color:var(--pink);
+    font-size:13px;
+    font-weight:700;
+    padding:5px 18px;
+    border-radius:20px;
+    margin-bottom:8px;
+  }
+  .mascota-modal-bday {
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:24px;
+  }
+  .mascota-modal-desc {
+    font-size:15px;
+    line-height:1.85;
+    color:rgba(240,230,255,0.82);
+    text-align:left;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:20px;
+  }
+  .mascota-modal-status {
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    padding:5px 16px;
+    border-radius:12px;
+  }
+  .mascota-modal-parents {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+  .mascota-modal-parent-tag {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:10px 16px;
+    font-size:13px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .mascota-modal-parent-tag span { font-size:20px; }
+
+  /* SAD CONFETTI emoji pieces */
+  .confetti-piece.emoji-type {
+    background:transparent;
+    font-size:20px;
+    width:auto;
+    height:auto;
+    border-radius:0;
+  }
+
+  /* ACTORS ZODIAC FILTER BAR */
+  .zodiac-filter-bar {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    padding: 0;
+  }
+  .zodiac-filter-btn {
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all 0.2s;
+    font-family:'Nunito',sans-serif;
+  }
+  .zodiac-filter-btn:hover { border-color:var(--yellow); color:var(--yellow); }
+  .zodiac-filter-btn.active {
+    background:rgba(251,191,36,0.15);
+    border-color:var(--yellow);
+    color:var(--yellow);
+  }
+  .actors-controls {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:28px;
+  }
+  .actors-controls-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--purple); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="starsContainer"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- MASCOTA POPUP MODAL -->
+<div class="mascota-modal-overlay" id="mascotaModal" onclick="closeMascotaModal(event)">
+  <div class="mascota-modal-box" id="mascotaModalBox">
+    <button class="mascota-modal-close" onclick="document.getElementById('mascotaModal').classList.remove('show')">✕</button>
+    <div id="mascotaModalContent"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('show')">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<header>
+  <div class="logo-badge">✨ GMMTV Universe</div>
+  <h1>Ships &amp; Mascotas</h1>
+  <p class="subtitle">Descubre el universo GMMTV: arrastra actores para revelar sus mascotas ship, explora información y signos del zodíaco.</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('matcher')">🐾 Ship Matcher</button>
+  <button class="tab-btn" onclick="showSection('mascotas')">🧸 Mascotas</button>
+  <button class="tab-btn" onclick="showSection('actores')">⭐ Actores</button>
+  <button class="tab-btn" onclick="showSection('zodiac')">♈ Zodiaco</button>
+  <button class="tab-btn" onclick="showSection('series')">🎬 Series</button>
+</nav>
+
+<!-- ============ SHIP MATCHER ============ -->
+<section class="section active" id="section-matcher">
+  <div class="ship-intro">
+    <h2>🎯 Ship Matcher</h2>
+    <p>Arrastra un actor a cada zona o haz clic en los actores para seleccionarlos. ¡Si forman un ship, aparecerá su mascota con confeti!</p>
+  </div>
+
+  <!-- 🎰 ROULETTE BAR -->
+  <div class="roulette-bar">
+    <button class="roulette-btn" id="rouletteBtn" onclick="startRoulette()">
+      🎰 ¡Sorpréndeme!
+    </button>
+  </div>
+
+  <!-- 🎰 SLOT MACHINE DISPLAY -->
+  <div class="roulette-display" id="rouletteDisplay">
+    <div class="roulette-scanline"></div>
+    <div class="roulette-result-label" id="rouletteLabel">Girando...</div>
+    <div class="roulette-slots">
+      <div class="roulette-slot" id="rslot1">
+        <span class="slot-lock">🔒</span>
+        <span class="slot-emoji" id="rslot1-emoji">❓</span>
+        <div class="slot-name" id="rslot1-name">???</div>
+        <div class="slot-sub" id="rslot1-sub">—</div>
+      </div>
+      <div class="roulette-vs">VS</div>
+      <div class="roulette-slot" id="rslot2">
+        <span class="slot-lock">🔒</span>
+        <span class="slot-emoji" id="rslot2-emoji">❓</span>
+        <div class="slot-name" id="rslot2-name">???</div>
+        <div class="slot-sub" id="rslot2-sub">—</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /roulette-display -->
+
+  <div class="ship-arena">
+
+    <!-- ROW 1: Zonas de drop + Resultado -->
+    <div class="ship-top-row">
+
+      <!-- Zonas + botones -->
+      <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+        <div class="drop-zones">
+
+          <!-- FLIP CARD 1 -->
+          <div class="flip-card" id="flipcard1">
+            <div class="flip-card-inner" id="flipinner1">
+              <!-- Front: empty drop target -->
+              <div class="flip-face flip-front" id="flipfront1"
+                   ondragover="dragOver(event,'flipfront1')"
+                   ondrop="dropActor(event,'slot1')"
+                   ondragleave="dragLeave('flipfront1')">
+                <div class="flip-front-label">Actor 1</div>
+                <div class="flip-front-icon">🎭</div>
+                <div class="flip-front-hint">Arrastra aquí<br>o clic en actor</div>
+              </div>
+              <!-- Back: filled card (built by JS) -->
+              <div class="flip-face flip-back" id="flipback1"></div>
+            </div>
+          </div>
+
+          <div class="dz-plus">+</div>
+
+          <!-- FLIP CARD 2 -->
+          <div class="flip-card" id="flipcard2">
+            <div class="flip-card-inner" id="flipinner2">
+              <div class="flip-face flip-front" id="flipfront2"
+                   ondragover="dragOver(event,'flipfront2')"
+                   ondrop="dropActor(event,'slot2')"
+                   ondragleave="dragLeave('flipfront2')">
+                <div class="flip-front-label">Actor 2</div>
+                <div class="flip-front-icon">🎭</div>
+                <div class="flip-front-hint">Arrastra aquí<br>o clic en actor</div>
+              </div>
+              <div class="flip-face flip-back" id="flipback2"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="match-actions">
+          <button class="match-btn" id="matchBtn" onclick="doMatch()" disabled>💫 Revelar Ship</button>
+          <button class="match-btn secondary" onclick="clearAll()">🔄 Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div class="result-panel">
+        <div class="mascot-card">
+          <div class="mascot-placeholder" id="mascotPlaceholder">
+            <span class="mascot-big-emoji">🐾</span>
+            <p>Selecciona dos actores y presiona<br><strong style="color:var(--purple)">Revelar Ship</strong></p>
+          </div>
+          <div class="mascot-result" id="mascotResult"></div>
+          <div class="no-match" id="noMatch">
+            <div style="font-size:44px;margin-bottom:10px">💔</div>
+            <p style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">¡Sin mascota juntos!</p>
+            <p style="font-size:12px">Esta pareja no tiene mascota ship oficial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Pool de actores (ancho completo) -->
+    <div class="actor-pool">
+      <div class="pool-header">56 actores GMMTV — clic o arrastra</div>
+      <input class="search-box" type="text" placeholder="🔍 Buscar actor..." id="searchActors" oninput="filterActors()">
+      <div class="actor-grid" id="actorGrid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ MASCOTAS ============ -->
+<section class="section" id="section-mascotas">
+  <div class="mascotas-section">
+    <div class="section-header">
+      <h2>🧸 Álbum de Mascotas</h2>
+      <div class="filter-chips">
+        <div class="filter-chip active" onclick="filterMascotas('all',this)">Todas</div>
+        <div class="filter-chip" onclick="filterMascotas('active',this)">Activas</div>
+        <div class="filter-chip" onclick="filterMascotas('inactive',this)">Separadas</div>
+        <div class="filter-chip" onclick="filterMascotas('special',this)">Especiales</div>
+      </div>
+    </div>
+    <!-- Progress bar -->
+    <div class="album-progress-wrap">
+      <div class="album-progress-text">
+        <span id="albumUnlockedCount">0</span> de <span id="albumTotalCount">0</span> mascotas descubiertas
+      </div>
+      <div class="album-progress-bar-outer">
+        <div class="album-progress-bar-inner" id="albumProgressBar" style="width:0%"></div>
+      </div>
+      <div class="album-hint">💡 Descubre mascotas jugando al <strong>Ship Matcher</strong> o usando la <strong>🎰 Ruleta</strong></div>
+    </div>
+    <div class="mascotas-grid" id="mascotasGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ACTORES ============ -->
+<section class="section" id="section-actores">
+  <div class="actors-section">
+    <div class="actors-controls">
+      <div class="actors-controls-top">
+        <h2 style="font-family:'Syne',sans-serif;font-size:24px;color:var(--purple)">⭐ Actores GMMTV</h2>
+        <input class="search-box" type="text" placeholder="🔍 Buscar actor..." id="searchActors2" oninput="filterActorCards()" style="width:200px;margin:0">
+      </div>
+      <div class="zodiac-filter-bar" id="zodiacFilterBar"></div>
+    </div>
+    <div class="actors-list" id="actorsList"></div>
+  </div>
+</section>
+
+<!-- ============ ZODIAC / GRAFO ============ -->
+<section class="section" id="section-zodiac">
+  <div class="graph-section">
+    <div class="graph-header">
+      <div>
+        <h2 class="graph-title">♈ Red de Ships & Zodiaco</h2>
+        <p class="graph-subtitle">Cada nodo es un actor flotando. Las líneas conectan ships. <strong style="color:var(--purple)">Arrastra y lanza</strong> para hacerlos rebotar · Hover para iluminar · Clic para ver perfil.</p>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="graph-filters">
+      <div class="gf-group">
+        <span class="gf-label">Filtrar por</span>
+        <button class="gf-btn active" onclick="graphFilter('all',this)">✨ Todos</button>
+        <button class="gf-btn" onclick="graphFilter('ship',this)">💕 Con ship</button>
+        <button class="gf-btn" onclick="graphFilter('solo',this)">⭐ Solistas</button>
+        <button class="gf-btn" onclick="graphFilter('lykn',this)">🎵 LYKN</button>
+      </div>
+      <div class="gf-group">
+        <span class="gf-label">Signo</span>
+        <select class="gf-select" id="zodiacSignFilter" onchange="graphFilterSign(this.value)">
+          <option value="">Todos los signos</option>
+        </select>
+      </div>
+      <div class="gf-group">
+        <span class="gf-label">Colorear por</span>
+        <button class="gf-btn active" id="colorByShipBtn" onclick="setColorMode('ship',this)">💕 Ship</button>
+        <button class="gf-btn" id="colorByZodiacBtn" onclick="setColorMode('zodiac',this)">♈ Signo</button>
+      </div>
+      <div class="gf-group" style="margin-left:auto">
+        <button class="gf-btn" onclick="shakeAllNodes()" style="border-color:var(--pink);color:var(--pink)">💥 ¡Agitar!</button>
+      </div>
+    </div>
+
+    <!-- Canvas del grafo -->
+    <div class="graph-canvas-wrap" id="graphCanvasWrap">
+      <canvas id="graphCanvas"></canvas>
+      <!-- Tooltip flotante -->
+      <div class="graph-tooltip" id="graphTooltip"></div>
+    </div>
+
+    <!-- Panel de perfil al hacer clic -->
+    <div class="graph-profile" id="graphProfile" style="display:none">
+      <button class="graph-profile-close" onclick="document.getElementById('graphProfile').style.display='none'">✕</button>
+      <div id="graphProfileContent"></div>
+    </div>
+
+    <!-- Leyenda -->
+    <div class="graph-legend" id="graphLegend"></div>
+  </div>
+</section>
+
+<!-- ============ SERIES ============ -->
+<section class="section" id="section-series">
+  <div class="series-section">
+    <div class="section-header">
+      <h2>🎬 Series Recomendadas</h2>
+    </div>
+    <div class="series-grid" id="seriesGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <p>⚠️ Nota: Los ships son duplas comerciales de GMMTV, no parejas reales. 💜</p>
+  <p style="margin-top:8px">Hecho con amor para los fans · <a href="#">GMMTV Universe</a></p>
+</footer>
+
+<script>
+// ===================== DATA =====================
+
+const ZODIAC_SYMBOLS = {
+  'Aries':'♈','Tauro':'♉','Géminis':'♊','Cáncer':'♋',
+  'Leo':'♌','Virgo':'♍','Libra':'♎','Escorpio':'♏',
+  'Sagitario':'♐','Capricornio':'♑','Acuario':'♒','Piscis':'♓'
+};
+
+const ZODIAC_EMOJIS = {
+  'Aries':'🐏','Tauro':'🐂','Géminis':'👯','Cáncer':'🦀',
+  'Leo':'🦁','Virgo':'🌾','Libra':'⚖️','Escorpio':'🦂',
+  'Sagitario':'🏹','Capricornio':'🐐','Acuario':'🏺','Piscis':'🐟'
+};
+
+const ZODIAC_DATES = {
+  'Aries':'21 Mar – 19 Abr','Tauro':'20 Abr – 20 May','Géminis':'21 May – 20 Jun',
+  'Cáncer':'21 Jun – 22 Jul','Leo':'23 Jul – 22 Ago','Virgo':'23 Ago – 22 Sep',
+  'Libra':'23 Sep – 22 Oct','Escorpio':'23 Oct – 21 Nov','Sagitario':'22 Nov – 21 Dic',
+  'Capricornio':'22 Dic – 19 Ene','Acuario':'20 Ene – 18 Feb','Piscis':'19 Feb – 20 Mar'
+};
+
+const actors = [
+  // Win → Metaa es conejo adinerado → conejo de lujo
+  { name:'Win Metawin', real:'Metawin Opas-iamkajorn', birth:'21 Feb 1999', sign:'Piscis', group:'GMMTV', ship:'Solista', emoji:'🐰',
+    desc:'Saltó al estrellato con 2gether: The Series. Fundó marcas como Souri, Velence y Velato. Embajador global de Prada y Tiffany & Co. Incluido en Forbes 30 Under 30 Asia 2023.' },
+  // Nanon → NilkNhake = crema batida → remolino de crema
+  { name:'Nanon Korapat', real:'Korapat Kirdpan', birth:'18 Dic 2000', sign:'Sagitario', group:'GMMTV', ship:'Solista', emoji:'🍦',
+    desc:'Actor desde la infancia. Aclamado por The Gifted y Bad Buddy. Artista multidisciplinar: actor, director de videomusicales y cantante solista. Ganador del Asian Academy Creative Awards.' },
+  // Winny → toca el bajo + Samruay = energético en Starlympics → bajo eléctrico
+  { name:'Winny Thanawin', real:'Thanawin Pholcharoenrat', birth:'12 Nov 2000', sign:'Escorpio', group:'GMMTV', ship:'WinnySatang', emoji:'🎸',
+    desc:'Se dio a conocer en Fish upon the Sky, explotó en My School President. Talentoso músico que toca el bajo.' },
+  // Satang → nombre=moneda tai / Samruay va en carrito = perezoso
+  { name:'Satang Kittiphop', real:'Kittiphop Sereevichayasawat', birth:'16 Nov 2001', sign:'Escorpio', group:'GMMTV', ship:'WinnySatang', emoji:'🦥',
+    desc:'Participó en Thailand School Star 2019. Su papel en My School President mostró su gran capacidad vocal y actoral.' },
+  // Force → Tomafox = el ZORRO de la mascota
+  { name:'Force Jiratchapong', real:'Jiratchapong Srisang', birth:'28 Ene 1997', sign:'Acuario', group:'GMMTV', ship:'ForceBook', emoji:'🦊',
+    desc:'Debutó en Enchanté. Versatilidad física y actoral en A Boss and a Babe y Only Friends. Influencer de fitness y moda.' },
+  // Book → Tomafox = el TOMATE de la mascota
+  { name:'Book Kasidet', real:'Kasidet Plookphol', birth:'25 Oct 1996', sign:'Escorpio', group:'GMMTV', ship:'ForceBook', emoji:'🍅',
+    desc:'Formó parte del grupo idol Cute Chef. Protagonizó con Force series como Enchanté y Only Friends. Carisma en eventos internacionales.' },
+  // Milk → MuvMuv = perrita Samoyedo (leche) → botella de leche
+  { name:'Milk Pansa', real:'Pansa Vosbein', birth:'31 Jul 1996', sign:'Leo', group:'GMMTV', ship:'MilkLove', emoji:'🍼',
+    desc:'Empezó con roles en Bad Buddy y Vice Versa. Hizo historia protagonizando 23.5, la primera serie GL principal de GMMTV.' },
+  // Love → MuvMuv = orejas de gato naranja → gato naranja
+  { name:'Love Pattranite', real:'Pattranite Limpatiyakorn', birth:'23 May 2000', sign:'Géminis', group:'GMMTV', ship:'MilkLove', emoji:'🐈',
+    desc:'Descubierta por concurso de belleza. Actuó en He\'s Coming to Me y 2gether. Dueña de la marca de cosméticos TWENTY WENDY.' },
+  // First → Yuzumumu = gato NARANJA (yuzu)
+  { name:'First Kanaphan', real:'Kanaphan Puitrakul', birth:'3 Sep 1998', sign:'Virgo', group:'GMMTV', ship:'FirstKhaotung', emoji:'🟠',
+    desc:'Protagonizó The Shipper, Not Me y The Eclipse. Ganador de premios a la mejor química actoral junto a Khaotung.' },
+  // Khaotung → Yuzumumu = gato NEGRO (mumu)
+  { name:'Khaotung Thanawat', real:'Thanawat Ratanakitpaisan', birth:'13 Oct 1998', sign:'Libra', group:'GMMTV', ship:'FirstKhaotung', emoji:'🐈‍⬛',
+    desc:'Protagonista de Tonhon Chonlatee y The Eclipse. Uno de los mejores actores dramáticos y vocalistas de la empresa.' },
+  // Jimmy → Avocean = aguacate (avocado) → aguacate
+  { name:'Jimmy Jitaraphol', real:'Jitaraphol Potiwihok', birth:'21 Ago 1994', sign:'Leo', group:'GMMTV', ship:'JimmySea', emoji:'🥑',
+    desc:'Dermatólogo profesional. Debutó en Bad Buddy, protagonizó Vice Versa y el aclamado Last Twilight. Elogiado por su interpretación sensible.' },
+  // Sea → Avocean = oceano/marino → nutria (también su animal en Nong Nooong)
+  { name:'Sea Tawinan', real:'Tawinan Anukoolprasert', birth:'13 Abr 1999', sign:'Aries', group:'GMMTV', ship:'JimmySea', emoji:'🌊',
+    desc:'Debutó como protagonista en Vice Versa. Su papel en Last Twilight lo consagró. Destacado deportista de bádminton.' },
+  // Namtan → Lunar = patito con huevo → huevo/pollito saliendo
+  { name:'Namtan Tipnaree', real:'Tipnaree Weerawatnodom', birth:'1 Jul 1996', sign:'Cáncer', group:'GMMTV', ship:'NamtanFilm', emoji:'🐣',
+    desc:'Una de las actrices principales más sólidas. Brilló con su doble papel en Who Are You y en My Dear Donovan. Nominada a Mejor Actriz en Asian Television Awards.' },
+  // Film → Lunar = panda → panda
+  { name:'Film Rachanun', real:'Rachanun Mahawan', birth:'14 Jul 2000', sign:'Cáncer', group:'GMMTV', ship:'NamtanFilm', emoji:'🐼',
+    desc:'Ganadora del concurso GO ON GIRL & GUY Star Search. Protagonizó Home School. Considerada una de las actrices con más futuro.' },
+  // Tay → Polcasan = ORCA
+  { name:'Tay Tawan', real:'Tawan Vihokratana', birth:'20 Jul 1991', sign:'Cáncer', group:'GMMTV', ship:'TayNew', emoji:'🐋',
+    desc:'Empezó como presentador. Su gran salto fue con Dark Blue Kiss. Embajador de Loewe y reconocido fotógrafo y presentador.' },
+  // New → Polcasan = OSO POLAR
+  { name:'New Thitipoom', real:'Thitipoom Techaapaikhun', birth:'30 Ene 1993', sign:'Acuario', group:'GMMTV', ship:'TayNew', emoji:'🐻‍❄️',
+    desc:'Debutó junto a Tay Tawan. Diversificó su carrera en Cherry Magic Thailand y programas de viajes. Maestría en Comercio y exitoso empresario gastronómico.' },
+  // Off → Babii = personaje divertido, marca urbana → gorra
+  { name:'Off Jumpol', real:'Jumpol Adulkittiporn', birth:'20 Ene 1991', sign:'Acuario', group:'GMMTV', ship:'OffGun', emoji:'🧢',
+    desc:'Icónica pareja de Gun Atthaphan. Protagonista de Theory of Love y Not Me. Dueño de la marca Land of Something.' },
+  // Gun → Babii = bebé enojona → biberón
+  { name:'Gun Atthaphan', real:'Atthaphan Phunsawat', birth:'4 Oct 1993', sign:'Libra', group:'GMMTV', ship:'OffGun', emoji:'👶',
+    desc:'Ex niño actor. Su versatilidad es legendaria destacando en The Gifted y su doble papel en Not Me. Ganador del Best Supporting Actor en Asian Television Awards.' },
+  // Earth → Mr.SaturnWorld = TIERRA
+  { name:'Earth Pirapat', real:'Pirapat Watthanasetsiri', birth:'2 Feb 1994', sign:'Acuario', group:'GMMTV', ship:'EarthMix', emoji:'🌍',
+    desc:'Protagonista de Water Boyy y A Tale of Thousand Stars. Conocido por su amor al arte y la pintura. Reconocido por su trabajo de caridad.' },
+  // Mix → Mr.SaturnWorld = SATURNO (anillos)
+  { name:'Mix Sahaphap', real:'Sahaphap Wongratch', birth:'22 Jul 1998', sign:'Cáncer', group:'GMMTV', ship:'EarthMix', emoji:'🪐',
+    desc:'Debutó con gran éxito en A Tale of Thousand Stars. Estudiante de Medicina Veterinaria. Ganó múltiples premios de popularidad.' },
+  // Pond → PermPoon = heredero/"Señor Pond" → sombrero de copa
+  { name:'Pond Naravit', real:'Naravit Lertratkosum', birth:'1 Feb 2001', sign:'Acuario', group:'GMMTV', ship:'PondPhuwin', emoji:'🎩',
+    desc:'Ganador de Go On Girl & Guy Star Search. Protagonizó Fish upon the Sky y Never Let Me Go. Bailarín excepcional.' },
+  // Phuwin → PermPoon = audífonos (gusto musical)
+  { name:'Phuwin', real:'Phuwin Tangsakyuen', birth:'5 Jul 2003', sign:'Cáncer', group:'GMMTV', ship:'PondPhuwin', emoji:'🎧',
+    desc:'Actor desde niño en The Gifted. Habla inglés fluido y estudia Ingeniería de Software. Actor de doblaje para Disney.' },
+  // Joong → Jaidee = girasol (Star in My Mind)
+  { name:'Joong Archen', real:'Archen Aydin', birth:'10 Mar 2001', sign:'Piscis', group:'GMMTV', ship:'JoongDunk', emoji:'🌻',
+    desc:'Vivió en Turquía antes de regresar a Tailandia. Protagonizó Star in My Mind. Cantante y ex miembro del grupo OXQ.' },
+  // Dunk → Jaidee = quiere que sea idol → micrófono
+  { name:'Dunk Natachai', real:'Natachai Boonprasert', birth:'1 Oct 2000', sign:'Libra', group:'GMMTV', ship:'JoongDunk', emoji:'🎙️',
+    desc:'Debutó directamente como protagonista en Star in My Mind. Estudió Ingeniería de Software. Su química con Joong lo ha llevado a giras por Asia.' },
+  // Gemini → Look Khunnoo = ratón con sudadera de LEÓN → la parte león (melena)
+  { name:'Gemini Norawit', real:'Norawit Titicharoenrak', birth:'13 Jun 2004', sign:'Géminis', group:'GMMTV', ship:'GeminiFourth', emoji:'🦁',
+    desc:'Participó en Project Alpha. Su fama estalló con My School President. Ha llenado estadios en conciertos. Embajador de Zegna.' },
+  // Fourth → Look Khunnoo = la parte ratón
+  { name:'Fourth Nattawat', real:'Nattawat Jirochtikul', birth:'18 Oct 2004', sign:'Libra', group:'GMMTV', ship:'GeminiFourth', emoji:'🐭',
+    desc:'Ganador de Thailand School Star 2019. Estrella de My School President y Moonlight Chicken. Ganador del premio Mejor Actor de Reparto.' },
+  // Mark Pakin → Momo = traje de payaso → payaso
+  { name:'Mark Pakin', real:'Pakin Kunaanuwit', birth:'2 Jun 1998', sign:'Géminis', group:'GMMTV', ship:'MarkOhm', emoji:'🤡',
+    desc:'Fue atleta nacional de bádminton. Tras roles icónicos en Bad Buddy y The Eclipse, ascendió a roles principales. Medallista internacional en deporte.' },
+  // Ohm Pawat → Momo = le gusta Olaf (muñeco de nieve)
+  { name:'Ohm Pawat', real:'Pawat Chittsawangdee', birth:'22 Mar 2000', sign:'Aries', group:'GMMTV', ship:'MarkOhm', emoji:'⛄',
+    desc:'Inició en Make It Right. Sus papeles en He\'s Coming to Me y Bad Buddy lo consolidaron como actor de método. Ganador del premio a Mejor Actor Dramático.' },
+  // Perth Tanapon → Domiia = DIABLO (Domiia tiene temática malvada)
+  { name:'Perth Tanapon', real:'Tanapon Sukumpantanasan', birth:'20 Mar 2001', sign:'Piscis', group:'GMMTV', ship:'PerthSanta', emoji:'😈',
+    desc:'Estrella mundial tras Love by Chance. Se unió a GMMTV en 2022 para protagonizar Dangerous Romance. Cantante de rock.' },
+  // Santa → Domiia = cabello rojo / calaveras de Domiia
+  { name:'Santa Pongsapak', real:'Pongsapak Oudompoch', birth:'5 Nov 2003', sign:'Escorpio', group:'GMMTV', ship:'PerthSanta', emoji:'💀',
+    desc:'Saltó a la fama en Studio Wabi Sabi con My Only 12%. Recientemente se unió a GMMTV. Destacado bailarín con base de fans internacional.' },
+  // Krist → King Man = TORTUGA
+  { name:'Krist Perawat', real:'Perawat Sangpotirat', birth:'18 Oct 1995', sign:'Libra', group:'GMMTV', ship:'KristSingto', emoji:'🐢',
+    desc:'El legendario Arthit de SOTUS. Es el pilar musical de la empresa. Cantante solista con varios álbumes y ganador de premios a la trayectoria joven.' },
+  // Singto → King Man = MELENA DE LEÓN
+  { name:'Singto Prachaya', real:'Prachaya Ruangroj', birth:'28 Jul 1994', sign:'Leo', group:'GMMTV', ship:'KristSingto', emoji:'👑',
+    desc:'Protagonista de SOTUS y He\'s Coming to Me. Regresó triunfalmente a GMMTV. Graduado en Comunicación y uno de los actores más respetados.' },
+  // Boun → Paody = gorro de bao bao zi / brócoli
+  { name:'Boun Noppanut', real:'Noppanut Guntachai', birth:'10 Jul 1995', sign:'Cáncer', group:'GMMTV', ship:'BounPrem', emoji:'🥦',
+    desc:'Famoso por Until We Meet Again y Between Us. Se unió a GMMTV en 2024. Exitoso empresario con su propia marca de accesorios.' },
+  // Prem → Paody = afición al golf
+  { name:'Prem Warut', real:'Warut Chawalitrujiwong', birth:'8 Mar 1998', sign:'Piscis', group:'GMMTV', ship:'BounPrem', emoji:'⛳',
+    desc:'Pareja inseparable de Boun. Carisma natural y afición al golf profesional. Modelo y actor con gran proyección en Japón y China.' },
+  // William → Wesley = voz principal LYKN / Wesley es cachorro
+  { name:'William Jakrapatr', real:'Jakrapatr Kaewpanpong', birth:'14 Feb 2005', sign:'Acuario', group:'LYKN', ship:'WilliamEst / LYKN', emoji:'🐶',
+    desc:'Ganador del reality Project Alpha. Líder y voz principal del grupo LYKN. Considerado una de las mejores voces jóvenes de Tailandia.' },
+  // Est → Wesley = el TIBURÓN (nadador)
+  { name:'Est Supha', real:'Supha Sangawuphor', birth:'29 Jun 2001', sign:'Cáncer', group:'GMMTV', ship:'WilliamEst', emoji:'🦈',
+    desc:'Nadador competitivo y actor que ganó atención en series juveniles. Atleta destacado y rostro de marcas deportivas.' },
+  // Junior → Jummo = cabeza de SOL
+  { name:'Junior Panachai', real:'Panachai Sriariyarungruang', birth:'23 Feb 1996', sign:'Piscis', group:'GMMTV', ship:'JuniorMark', emoji:'☀️',
+    desc:'Ex actor de Nadao Bangkok. En GMMTV destacó en Cherry Magic Thailand. Actor con formación académica sólida.' },
+  // Mark Jiruntanin → Jummo = LUNA en la espalda
+  { name:'Mark Jiruntanin', real:'Jiruntanin Trairattanayon', birth:'6 Dic 1997', sign:'Sagitario', group:'GMMTV', ship:'JuniorMark', emoji:'🌙',
+    desc:'Debutó en Star in My Mind. Ganó popularidad masiva en Cherry Magic Thailand. Reconocido por su química con Junior.' },
+  // Sea Dechchart → Nong Nooong = NUTRIA
+  { name:'Sea Dechchart', real:'Dechchart Tasilp', birth:'25 Feb 2005', sign:'Piscis', group:'GMMTV', ship:'SeaKeen', emoji:'🦦',
+    desc:'Rostro nuevo que ha comenzado a destacar en dramas escolares y proyectos musicales juveniles. Promesa del pop tailandés.' },
+  // Keen → Nong Nooong = CAMARÓN
+  { name:'Keen Suwijak', real:'Suwijak Piyanoproj', birth:'18 Ago 2005', sign:'Leo', group:'GMMTV', ship:'SeaKeen', emoji:'🦐',
+    desc:'Protagonista de la serie musical Only Boo!. Gran vocalista y actor revelación del año 2024.' },
+  // Emi → Any = MARIPOSA (alas de mariposa)
+  { name:'Emi Thasorn', real:'Thasorn Klinniam', birth:'9 Dic 1998', sign:'Sagitario', group:'GMMTV', ship:'EmiBonnie', emoji:'🦋',
+    desc:'Actriz con gran potencial dramático, destacando en historias de suspenso y romance femenino. Reconocida por su estilo visual único.' },
+  // Bonnie → Any = disfraz de CONEJO
+  { name:'Bonnie Phakapohn', real:'Phakapohn Lertthamakhun', birth:'10 Sep 1998', sign:'Virgo', group:'GMMTV', ship:'EmiBonnie', emoji:'🐇',
+    desc:'Nueva incorporación para fortalecer las historias de género GL en la empresa. Popular en redes sociales por su sentido de la estética.' },
+  // Joss → Guinzly = OSO GRIZZLY
+  { name:'Joss Way-ar', real:'Way-ar Sangngern', birth:'20 Ene 1996', sign:'Acuario', group:'GMMTV', ship:'JossGawin', emoji:'🐻',
+    desc:'Empezó como modelo. Sus papeles en 3 Will Be Free y Mama Gogo lo establecieron como el "hombre de acción". Embajador de marcas de fitness.' },
+  // Gawin → Guinzly = PINGÜINO (miedo al agua irónicamente)
+  { name:'Gawin Caskey', real:'Gawin Caskey', birth:'8 Ago 1997', sign:'Leo', group:'GMMTV', ship:'JossGawin', emoji:'🐧',
+    desc:'Una de las voces más potentes de la empresa. Protagonizó Be My Favorite y es músico de rock. Cantante principal de temas icónicos de GMMTV.' },
+  // Aou → Ceri = MARGARITA (mejillas de margarita)
+  { name:'Aou Thanaboon', real:'Thanaboon Kiatniran', birth:'30 Nov 2000', sign:'Sagitario', group:'GMMTV', ship:'AouBoom', emoji:'🌸',
+    desc:'El "rey de los roles de reparto" que dio el salto a roles principales. Reconocido por su carisma cómico y habilidad como presentador.' },
+  // Boom → Ceri = MONO MORADO de Ceri
+  { name:'Boom Tharatorn', real:'Tharatorn Jantharaworakarn', birth:'28 Sep 1998', sign:'Libra', group:'GMMTV', ship:'AouBoom', emoji:'🐒',
+    desc:'Debutó en Enchanté y se consolidó en Hidden Agenda y We Are. Muy querido por su personalidad amable y estable en pantalla.' },
+  // Nani → Neona = FLOR ROSA rebelde con cadenas
+  { name:'Nani Hirunkit', real:'Hirunkit Changkham', birth:'30 Oct 1997', sign:'Escorpio', group:'GMMTV', ship:'NaniSky', emoji:'🌺',
+    desc:'Debutó como MJ en F4 Thailand. Icono de estilo con perfil muy artístico. Modelo de alta costura con una de las estéticas más distintivas.' },
+  // Sky → Smile = NUBE (siempre moqueando, nariz mocosa)
+  { name:'Sky Wongravee', real:'Wongravee Nateetorn', birth:'25 Jun 1998', sign:'Cáncer', group:'GMMTV', ship:'NaniSky', emoji:'⛅',
+    desc:'Superestrella ex Nadao Bangkok (Hormones, My Ambulance). Se unió a GMMTV en 2023. Actor de cine premiado y uno de los rostros más comerciales.' },
+  // Great → Angelo = perro Akita de Great (Jiro)
+  { name:'Great Sapol', real:'Sapol Assawamunkong', birth:'6 Dic 1993', sign:'Sagitario', group:'GMMTV', ship:'GreatInn', emoji:'🐕',
+    desc:'Ex actor de CH7. Se unió a GMMTV y triunfó con Wandee Goodday. "Actor de élite" con gran técnica dramática y físico atlético.' },
+  // Inn → Angelo = INN se sintió bendecido → ángel
+  { name:'Inn Sarin', real:'Sarin Ronnakiat', birth:'21 Ago 1995', sign:'Leo', group:'GMMTV', ship:'GreatInn', emoji:'😇',
+    desc:'Ex actor de CH3. Arquitecto de profesión. Protagonista del éxito Wandee Goodday. Empresario exitoso dueño de panaderías y cafeterías.' },
+  // Chimon → Sol Cute = salud mental, se pausó por su bienestar → corazón sanando
+  { name:'Chimon Wachirawit', real:'Wachirawit Ruangwiwat', birth:'15 Ene 2000', sign:'Capricornio', group:'GMMTV', ship:'PerthChimon', emoji:'💛',
+    desc:'Empezó muy joven en The Gifted. Recientemente protagonizó Dangerous Romance. Uno de los actores con más trayectoria continua desde su adolescencia.' },
+  // Leng → Oh Yeah = Golden Retriever sombrero ensalada → ensalada
+  { name:'Leng Thanaphon', real:'Thanaphon Phanthuyutha', birth:'11 Jun 1995', sign:'Géminis', group:'GMMTV', ship:'OhmLeng', emoji:'🥗',
+    desc:'Se unió a GMMTV para protagonizar la serie de acción y romance junto a Ohm Pawat. Modelo profesional que ha causado gran impacto por su frescura actoral.' },
+  // Lego → bailarín principal LYKN → zapatilla de baile
+  { name:'Lego', real:'Rapeepong Supatineekitdecha', birth:'11 Feb 2006', sign:'Acuario', group:'LYKN', ship:'LYKN', emoji:'👟',
+    desc:'El bailarín principal y centro del grupo LYKN. Considerado un niño prodigio de la danza en el T-Pop.' },
+  // Nut → vocalista estable LYKN → nota musical
+  { name:'Nut', real:'Thanat Danjesda', birth:'20 Abr 2003', sign:'Tauro', group:'LYKN', ship:'LYKN', emoji:'🎼',
+    desc:'Vocalista y bailarín de LYKN, formado a través del reality Project Alpha. Destaca por su estabilidad vocal en presentaciones en vivo.' },
+  // Hong → visual y energía escénica LYKN → diamante
+  { name:'Hong', real:'Pichetpong Chiradatesakunvong', birth:'16 Oct 2003', sign:'Libra', group:'LYKN', ship:'LYKN', emoji:'💎',
+    desc:'Parte integral de LYKN, aporta el visual y energía escénica al grupo. Graduado en artes y figura emergente en la música pop.' },
+  // Tui → maknae rapero LYKN → micrófono de rap
+  { name:'Tui', real:'Chayapol Futhong', birth:'24 Mar 2004', sign:'Aries', group:'LYKN', ship:'LYKN', emoji:'🎤',
+    desc:'El "maknae" (más joven) energético de LYKN y un talentoso rapero. Conocido por su gran capacidad de improvisación en el escenario.' }
+];
+
+const mascotas = [
+  { name:'Metaa', emoji:'🐰', ship:'Win Metawin (Solista)', shipKey:['Win Metawin'], birthday:'4 Mar (Piscis)', status:'active',
+    desc:'Conejito gris de orejas verdes. La mascota más adinerada pero también la más amable. Siempre se ofrece a comprar regalos para sus amigos. Representa la dualidad de éxito económico y ternura personal de Win.' },
+  { name:'Samruay', emoji:'👑', ship:'WinnySatang', shipKey:['Winny Thanawin','Satang Kittiphop'], birthday:'27 Mar (Aries)', status:'inactive',
+    desc:'Su nombre se traduce como "elegante" o "extravagante", un juego de palabras con el nombre de Satang (que significa "dinero"). Aunque es calmado y suele ir en un carrito, muestra mucha energía en eventos como los Starlympics.' },
+  { name:'Tomafox', emoji:'🦊', ship:'ForceBook', shipKey:['Force Jiratchapong','Book Kasidet'], birthday:'17 Ago (Leo)', status:'active',
+    desc:'Una mezcla de zorro y tomate. El concepto nació porque Book eligió el traje por su gusto por los productos derivados del tomate. Su expresión facial está inspirada en la sonrisa de Force. Es el bromista oficial, travieso y pícaro.' },
+  { name:'MuvMuv', emoji:'🐕', ship:'MilkLove', shipKey:['Milk Pansa','Love Pattranite'], birthday:'24 May (Géminis)', status:'active',
+    desc:'Perrita Samoyedo (Milk) que usa un pañuelo con orejas de gato naranja (elegido por Love por su foto de perfil en X). Sostiene una botella de leche rosa, combinando el nombre de Milk y el color asociado a Love.' },
+  { name:'Yuzumumu', emoji:'🐱', ship:'FirstKhaotung', shipKey:['First Kanaphan','Khaotung Thanawat'], birthday:'16 Ago (Leo)', status:'active',
+    desc:'Gato bicolor que combina un lado naranja juguetón con el misterio de un gato negro. Su nombre deriva de sus nombres de usuario en Valorant: First usa "Yuzu" y Khaotung usa "Mumu". Los fans se llaman "SomSoms".' },
+  { name:'Avocean', emoji:'🥑', ship:'JimmySea', shipKey:['Jimmy Jitaraphol','Sea Tawinan'], birthday:'22 Feb (Piscis)', status:'active',
+    desc:'Perrito aguacate con temática marina. Su nombre une Avocado y Ocean. Es travieso, descarado y pelea constantemente con Tomafox. La mordida en su oreja es referencia al fandom "Nomnom" de Vice Versa.' },
+  { name:'Lunar', emoji:'🦆', ship:'NamtanFilm', shipKey:['Namtan Tipnaree','Film Rachanun'], birthday:'7 Dic (Sagitario)', status:'active',
+    desc:'Combinación de un panda (Film) y un patito con cáscara de huevo (Namtan). Su nombre es acrónimo de "Love U Namtan And Rachanun (Film)". Es dulce y dramática; tiene una gran relación con Any y MuvMuv.' },
+  { name:'Polcasan', emoji:'🐼', ship:'TayNew', shipKey:['Tay Tawan','New Thitipoom'], birthday:'6 Mar (Piscis)', status:'active',
+    desc:'Mezcla de oso polar (New) y orca (Tay). Sumamente popular, ha colaborado con marcas y tiene su propio videoclip y canción. Actualmente "comprometido" con Metaa en su último cumpleaños.' },
+  { name:'Babii', emoji:'👶', ship:'OffGun', shipKey:['Off Jumpol','Gun Atthaphan'], birthday:'28 Feb (Piscis)', status:'active',
+    desc:'Bebé con mameluco verde y biberón. Es dulce pero algo enojona, reflejando la personalidad de Gun y la diversión de Off. Domina varios idiomas y es una excelente bailarina.' },
+  { name:'Mr. SaturnWorld', emoji:'🪐', ship:'EarthMix', shipKey:['Earth Pirapat','Mix Sahaphap'], birthday:'14 Ago (Leo)', status:'active',
+    desc:'Su cuerpo representa la Tierra (Earth) y sus brazos son los anillos de Saturno (Mix). La estrella en su cabeza referencia A Tale of Thousand Stars, y el corazón simboliza el amor a sus fans.' },
+  { name:'PermPoon', emoji:'🐻', ship:'PondPhuwin', shipKey:['Pond Naravit','Phuwin'], birthday:'15 Ago (Leo)', status:'active',
+    desc:'Oso adorable con audífonos. Es el heredero de todo porque el personaje de Pond "compró" la empresa. Llama a Pond "Señor Pond" y a Phuwin "Papá". Toda una celebridad en Instagram.' },
+  { name:'Jaidee', emoji:'🌻', ship:'JoongDunk', shipKey:['Joong Archen','Dunk Natachai'], birthday:'17 Ago (Leo)', status:'active',
+    desc:'Girasol educado pero rebelde. El girasol es su símbolo desde Star in My Mind. Dunk quiere que sea un idol, mientras Joong prefiere que sea jugador profesional. Sus hojas actúan como manos.' },
+  { name:'Look Khunnoo', emoji:'🐭', ship:'GeminiFourth', shipKey:['Gemini Norawit','Fourth Nattawat'], birthday:'27 Mar (Aries)', status:'active',
+    desc:'Ratón con sudadera de león. Tiene logotipos de ambos actores en sus orejas y muchos detalles que hacen referencia a la serie My School President.' },
+  { name:'Momo', emoji:'⛄', ship:'MarkOhm', shipKey:['Mark Pakin','Ohm Pawat'], birthday:'30 May (Géminis)', status:'active',
+    desc:'Muñeco de nieve (por el gusto de Ohm por Olaf) con traje de payaso (por la habilidad cómica de Mark). Sus mejillas representan las de ambos actores. Es alegre, peleonero y ama los abrazos.' },
+  { name:'NilkNhake', emoji:'🍦', ship:'Nanon Korapat (Solista)', shipKey:['Nanon Korapat'], birthday:'28 Jun (Cáncer)', status:'active',
+    desc:'Niño con peinado de crema batida (por la bebida favorita de Nanon). Aunque algunos dicen que parece una abuelita, en realidad tiene hoyuelos. Representa una fuente de energía para el artista.' },
+  { name:'Domiia', emoji:'😈', ship:'PerthSanta', shipKey:['Perth Tanapon','Santa Pongsapak'], birthday:'12 Jun (Géminis)', status:'active',
+    desc:'Pequeño demonio pícaro con traje blanco y negro y cabello rojo (idea de Santa). Tiene estética rebelde con calaveras y aretes. Es el único con una temática "malvada".' },
+  { name:'King Man', emoji:'🐢', ship:'KristSingto', shipKey:['Krist Perawat','Singto Prachaya'], birthday:'1 May (Tauro)', status:'active',
+    desc:'Tortuga (Krist) con melena de león (Singto). Su cola de estrella simboliza "Peraya As One". Tiene una mochila-caparazón que otras mascotas, como Paody, intentan robarle. Uno de los pocos que puede hablar.' },
+  { name:'Paody', emoji:'🥦', ship:'BounPrem', shipKey:['Boun Noppanut','Prem Warut'], birthday:'15 Sep (Virgo)', status:'active',
+    desc:'Personaje atrevido y juguetón con un gorro de bao bao zi (por el usuario de X de Prem) y detalles de dulces (por el fandom de Boun). Su cabello tiene forma de brócoli.' },
+  { name:'Wesley', emoji:'🦈', ship:'WilliamEst', shipKey:['William Jakrapatr','Est Supha'], birthday:'17 Feb (Acuario)', status:'active',
+    desc:'Perrito con cuatro brazos que combina a un cachorro (William) y un tiburón (Est, por su pasado como nadador). Su cola tiene forma de guitarra. ¡El tiburón no se lo está comiendo, lo está protegiendo!' },
+  { name:'Jummo', emoji:'🌟', ship:'JuniorMark', shipKey:['Junior Panachai','Mark Jiruntanin'], birthday:'16 Mar (Piscis)', status:'active',
+    desc:'Niño con traje de estrellas y cabeza de sol (Junior) con una luna en la espalda (Mark). Es muy travieso y, tras fracasar con Polcasan, ahora intenta conquistar a Babii.' },
+  { name:'Nong Nooong', emoji:'🦦', ship:'SeaKeen', shipKey:['Sea Dechchart','Keen Suwijak'], birthday:'27 Sep (Libra)', status:'active',
+    desc:'Mezcla de nutria (Sea) y camarón (Keen), con rostro de gato. Su nombre viene de Nak (nutria) y Goong (camarón). Se dice que Avocean es su "tío", de quien heredó su talento para el baile.' },
+  { name:'Any', emoji:'🦋', ship:'EmiBonnie', shipKey:['Emi Thasorn','Bonnie Phakapohn'], birthday:'14 Mar (Piscis)', status:'active',
+    desc:'Niña con disfraz de conejo que tiene alas de mariposa y colores que representan el atardecer. Parte del trío SAMTUABAHT con Lunar y MuvMuv. Le encantan las alitas de pollo.' },
+  { name:'Guinzly', emoji:'🐧', ship:'JossGawin', shipKey:['Joss Way-ar','Gawin Caskey'], birthday:'21 May (Géminis)', status:'active',
+    desc:'Oso Grizzly (Joss) y Pingüino (Gawin). Tiene un colmillo por la serie My Golden Blood y ama el baloncesto. Irónicamente, al ser mitad pingüino, ¡le teme al agua!' },
+  { name:'Ceri', emoji:'⭐', ship:'AouBoom', shipKey:['Aou Thanaboon','Boom Tharatorn'], birthday:'27 Jun (Cáncer)', status:'active',
+    desc:'Estrella amarilla con un mono morado (Boom) y mejillas de margaritas (Aou). Representa la luz y el amor hacia sus fans.' },
+  { name:'Lykyou', emoji:'🐺', ship:'LYKN (Boyband)', shipKey:['William Jakrapatr','Lego','Nut','Hong','Tui'], birthday:'12 Sep (Virgo)', status:'active',
+    desc:'Pequeño lobo que representa al grupo musical LYKN. El nombre viene de Lycan (licántropo). Representa la unión de los 5 integrantes: William, Lego, Nut, Hong y Tui.' },
+  { name:'Neona', emoji:'🌸', ship:'NaniSky', shipKey:['Nani Hirunkit','Sky Wongravee'], birthday:'3 Feb', status:'active',
+    desc:'Flor rosa con estilo rebelde (cadenas) que representa la dualidad de Nani. Siempre cuida de su amiga Smile. Parte de la dupla Neona & Smile.' },
+  { name:'Smile', emoji:'☁️', ship:'NaniSky', shipKey:['Nani Hirunkit','Sky Wongravee'], birthday:'3 Feb', status:'active',
+    desc:'Nube con dos facetas (alegre y malhumorada) que representa a Sky. Siempre tiene la nariz moqueando por las escenas dramáticas de Sky. Parte de la dupla Neona & Smile.' },
+  { name:'Angelo', emoji:'😇', ship:'GreatInn', shipKey:['Great Sapol','Inn Sarin'], birthday:'20 Jul', status:'special',
+    desc:'Ángel que sostiene un perro Akita (representando al perro de Great, Jiro). Fue elegido por Inn al sentirse bendecido. No llegó a tener botarga física por la separación de la dupla.' },
+  { name:'Sol Cute', emoji:'🐶', ship:'PerthChimon', shipKey:['Perth Tanapon','Chimon Wachirawit'], birthday:'27 Mar', status:'special',
+    desc:'Perrito creado para PerthChimon. Debido a problemas de salud mental de Chimon derivados del odio en redes, la dupla se detuvo para priorizar su bienestar. Es un recordatorio de la importancia de pedir ayuda.' },
+  { name:'Oh Yeah', emoji:'🐕‍🦺', ship:'OhmLeng (Finalizado)', shipKey:['Ohm Pawat','Leng Thanaphon'], birthday:'15 Nov', status:'inactive',
+    desc:'Golden Retriever con sombrero de ensalada y heterocromía (un ojo rojo y otro azul). Representaba a OhmLeng, pero la GMMTV confirmó el fin de su ship en marzo de 2025 para que ambos siguieran carreras individuales.' }
+];
+
+const series = [
+  { genre:'🏛️ Clásico Atemporal', title:'SOTUS: The Series', actors:'Krist & Singto', desc:'La madre de todas las series modernas de GMMTV. Historias de disciplina universitaria y romance lento. Un must absoluto.' },
+  { genre:'🏛️ Clásico Atemporal', title:'2gether: The Series', actors:'Win Metawin', desc:'El fenómeno que rompió internet. Ligera, musical y perfecta para desconectar del estrés.' },
+  { genre:'🏛️ Clásico Atemporal', title:'Dark Blue Kiss', actors:'Tay & New', desc:'Una mirada más madura a las relaciones y los celos, con una cinematografía azul preciosa.' },
+  { genre:'🎭 Calidad Cinematográfica', title:'Bad Buddy', actors:'Nanon & Ohm', desc:'Olvida el cliché de "enemigos a amantes" tradicional; es una obra maestra de la química y la dirección.' },
+  { genre:'🎭 Calidad Cinematográfica', title:'Not Me', actors:'Off & Gun', desc:'Política, justicia social, gemelos intercambiados y una estética oscura. Off y Gun en su punto máximo.' },
+  { genre:'🎭 Calidad Cinematográfica', title:'Last Twilight', actors:'Jimmy & Sea', desc:'Historia preciosa sobre la pérdida de la vista y encontrar luz en alguien más. Jimmy (el doctor) hace un trabajo increíble.' },
+  { genre:'🎭 Calidad Cinematográfica', title:'A Tale of Thousand Stars', actors:'Earth & Mix', desc:'Romance rural en las montañas. Visualmente poética y con una banda sonora mágica.' },
+  { genre:'🎒 Juventud & Música', title:'My School President', actors:'Gemini, Fourth, Winny & Satang', desc:'Como un abrazo cálido. Música pegadiza, humor sano y la energía arrolladora de los nuevos talentos.' },
+  { genre:'🎒 Juventud & Música', title:'The Gifted', actors:'Nanon & Chimon', desc:'No es BL. Es un thriller de superpoderes en una escuela secundaria. Te mantendrá al borde del asiento.' },
+  { genre:'🎒 Juventud & Música', title:'We Are', actors:'Pond, Phuwin, Winny, Satang, Aou & Boom', desc:'Perfecta para ver a muchos de tus favoritos interactuando en un ambiente universitario relajado.' },
+  { genre:'🔥 Historia Madura', title:'Only Friends', actors:'First, Khaotung, Force, Book & Mark', desc:'Un caos total de relaciones cruzadas, dramas en bares y decisiones cuestionables. Es adictiva.' },
+  { genre:'🔥 Historia Madura', title:'Wandee Goodday', actors:'Great & Inn', desc:'Comedia romántica con mucha química física y un toque divertido entre un boxeador y un cirujano.' },
+  { genre:'🌈 Diversidad GL', title:'23.5', actors:'Milk & Love', desc:'El primer gran éxito GL de GMMTV. Dulce, colorida y trata sobre el primer amor de forma encantadora.' },
+  { genre:'🌈 Diversidad', title:'F4 Thailand', actors:'Win Metawin & Nani', desc:'La versión tailandesa de Boys Over Flowers. Puro lujo, moda y drama de alto nivel.' }
+];
+
+// ===================== STATE =====================
+let slot1Actor = null, slot2Actor = null;
+let draggedActor = null;
+let slotClickMode = null; // which slot to fill on click if no free slot
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  createStars();
+  renderActorGrid();
+  renderActorsList();
+  renderZodiacFilterBar();
+  renderMascotas();
+  refreshAlbumProgress();
+  renderSeries();
+});
+
+// ===================== STARS =====================
+function createStars() {
+  const container = document.getElementById('starsContainer');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*3+1;
+    s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:${(Math.random()*5).toFixed(1)}s;--op:${(Math.random()*0.5+0.3).toFixed(2)};`;
+    container.appendChild(s);
+  }
+}
+
+// ===================== TABS =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'zodiac') requestAnimationFrame(() => initGraph());
+}
+
+// ===================== ACTOR GRID (MATCHER) =====================
+// Each actor now has their own unique characteristic emoji
+function getActorMascotaEmoji(actorName) {
+  const actor = actors.find(a => a.name === actorName);
+  return actor ? actor.emoji : '⭐';
+}
+
+function renderActorGrid(filter='') {
+  const grid = document.getElementById('actorGrid');
+  const filtered = actors.filter(a=>!filter||a.name.toLowerCase().includes(filter.toLowerCase()));
+  grid.innerHTML = filtered.map((a,i)=>{
+    const realIdx = actors.indexOf(a);
+    const mascotaEmoji = getActorMascotaEmoji(a.name);
+    return `<div class="actor-chip" 
+      draggable="true"
+      data-idx="${realIdx}"
+      ondragstart="dragStart(event,${realIdx})"
+      ondragend="dragEnd(event)"
+      onclick="chipClick(${realIdx})"
+      title="${a.name} — ${a.ship}">
+      <span class="zodiac-icon">${mascotaEmoji}</span>
+      <div class="name">${a.name.split(' ')[0]}</div>
+      <div class="sign">${a.sign}</div>
+      <div class="ship-tag">${a.ship.length>15?a.ship.substring(0,14)+'…':a.ship}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterActors() {
+  renderActorGrid(document.getElementById('searchActors').value);
+}
+
+function dragStart(e, idx) {
+  draggedActor = idx;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function dragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+}
+
+function dragOver(e, zoneId) {
+  e.preventDefault();
+  const el = document.getElementById(zoneId);
+  if (el) el.classList.add('drag-over');
+}
+
+function dragLeave(zoneId) {
+  const el = document.getElementById(zoneId);
+  if (el) el.classList.remove('drag-over');
+}
+
+function dropActor(e, slot) {
+  e.preventDefault();
+  const zoneId = slot === 'slot1' ? 'flipfront1' : 'flipfront2';
+  const el = document.getElementById(zoneId);
+  if (el) el.classList.remove('drag-over');
+  if (draggedActor === null) return;
+  setSlot(slot, draggedActor);
+  draggedActor = null;
+}
+
+function chipClick(idx) {
+  // Fill slot1 first, then slot2
+  if(!slot1Actor) { setSlot('slot1',idx); return; }
+  if(!slot2Actor) { setSlot('slot2',idx); return; }
+  // Both full: replace slot1 and clear result
+  clearAll(false);
+  setSlot('slot1',idx);
+}
+
+// Zodiac border colors for flip card backs
+const ZODIAC_BORDER = {
+  'Aries':'#ef4444','Tauro':'#22c55e','Géminis':'#eab308','Cáncer':'#60a5fa',
+  'Leo':'#f97316','Virgo':'#84cc16','Libra':'#ec4899','Escorpio':'#8b5cf6',
+  'Sagitario':'#06b6d4','Capricornio':'#6b7280','Acuario':'#3b82f6','Piscis':'#a855f7'
+};
+
+function setSlot(slot, idx) {
+  const actor = actors[idx];
+  const mascotaEmoji = getActorMascotaEmoji(actor.name);
+  const num = slot === 'slot1' ? '1' : '2';
+  const borderCol = ZODIAC_BORDER[actor.sign] || '#c084fc';
+
+  if (slot === 'slot1') { slot1Actor = idx; }
+  else                  { slot2Actor = idx; }
+
+  // Build the back face content
+  const back = document.getElementById('flipback' + num);
+  const shipShort = actor.ship.length > 18 ? actor.ship.substring(0,17)+'…' : actor.ship;
+  back.style.border = `2px solid ${borderCol}`;
+  back.style.boxShadow = `0 0 20px ${borderCol}44, 0 8px 32px rgba(0,0,0,0.5)`;
+  back.innerHTML = `
+    <button class="flip-back-remove" onclick="clearSlot('slot${num}')">✕</button>
+    <div class="flip-back-emoji">${mascotaEmoji}</div>
+    <div class="flip-back-name">${actor.name}</div>
+    <div class="flip-back-sign">${ZODIAC_SYMBOLS[actor.sign] || ''} ${actor.sign}</div>
+    <div class="flip-back-ship">${shipShort}</div>
+    <div class="flip-back-zodiac-badge">${ZODIAC_EMOJIS[actor.sign] || ''}</div>`;
+
+  // Flip!
+  const inner = document.getElementById('flipinner' + num);
+  inner.classList.add('flipped');
+
+  resetResult();
+  updateMatchBtn();
+}
+
+function clearSlot(slot) {
+  const num = slot === 'slot1' ? '1' : '2';
+  if (slot === 'slot1') { slot1Actor = null; }
+  else                  { slot2Actor = null; }
+
+  // Flip back to front
+  const inner = document.getElementById('flipinner' + num);
+  inner.classList.remove('flipped');
+
+  // Clear back face after flip completes
+  setTimeout(() => {
+    const back = document.getElementById('flipback' + num);
+    back.innerHTML = '';
+    back.style.border = '';
+    back.style.boxShadow = '';
+  }, 560);
+
+  resetResult();
+  updateMatchBtn();
+}
+
+function clearAll(resetSlots = true) {
+  if (resetSlots) { clearSlot('slot1'); clearSlot('slot2'); }
+  resetResult();
+}
+
+function updateMatchBtn() {
+  document.getElementById('matchBtn').disabled = !(slot1Actor !== null && slot2Actor !== null);
+}
+
+function resetResult() {
+  const ph = document.getElementById('mascotPlaceholder');
+  ph.style.display = '';
+  ph.innerHTML = `<span class="mascot-big-emoji">🐾</span><p>Selecciona dos actores y presiona<br><strong style="color:var(--purple)">Revelar Ship</strong></p>`;
+  document.getElementById('mascotResult').className='mascot-result';
+  document.getElementById('mascotResult').innerHTML='';
+  document.getElementById('noMatch').className='no-match';
+}
+
+function doMatch() {
+  if (slot1Actor === null || slot2Actor === null) return;
+
+  // 400ms suspense delay — both cards are flipped, build tension
+  document.getElementById('mascotPlaceholder').style.display = '';
+  document.getElementById('mascotPlaceholder').innerHTML = `<span class="mascot-big-emoji" style="animation:spin 0.6s linear infinite">⏳</span><p style="font-size:13px;color:var(--muted)">Calculando ship...</p>`;
+
+  setTimeout(() => {
+    _doMatchReveal();
+  }, 400);
+}
+
+function _doMatchReveal() {
+  if (slot1Actor === null || slot2Actor === null) return;
+  const a1 = actors[slot1Actor].name;
+  const a2 = actors[slot2Actor].name;
+
+  // Find mascot
+  const found = mascotas.find(m=>{
+    return m.shipKey.includes(a1) && m.shipKey.includes(a2);
+  }) || mascotas.find(m=>{
+    // also try solo
+    return (m.shipKey.includes(a1) && m.shipKey.length===1) || (m.shipKey.includes(a2) && m.shipKey.length===1);
+  });
+
+  document.getElementById('mascotPlaceholder').style.display='none';
+
+  if(found && found.shipKey.includes(a1) && found.shipKey.includes(a2)) {
+    // Special mascotas with confetti
+    const specialNames = ['Angelo','Sol Cute','Oh Yeah'];
+    const isSpecial = specialNames.includes(found.name);
+
+    // 🔓 Unlock mascota in album
+    unlockMascotaByShipKey(a1, a2);
+
+    document.getElementById('mascotResult').innerHTML = `
+      <span class="mascot-emoji-big">${found.emoji}</span>
+      <div class="mascot-name">${found.name}</div>
+      <div class="mascot-ship-badge">${found.ship}</div>
+      <p class="mascot-desc">${found.desc}</p>
+      <div class="mascot-birthday">🎂 Cumpleaños: ${found.birthday}</div>
+      <div class="mascot-parents">
+        <div class="parent-tag"><span class="zodiac">${ZODIAC_SYMBOLS[actors[slot1Actor].sign]||'⭐'}</span>${actors[slot1Actor].name.split(' ')[0]}</div>
+        <div class="parent-tag" style="color:var(--pink)">💕</div>
+        <div class="parent-tag"><span class="zodiac">${ZODIAC_SYMBOLS[actors[slot2Actor].sign]||'⭐'}</span>${actors[slot2Actor].name.split(' ')[0]}</div>
+      </div>
+      ${isSpecial ? '<div style="margin-top:16px;font-size:12px;color:var(--muted);font-style:italic">✨ Mascota especial — historia única</div>' : ''}
+    `;
+    document.getElementById('mascotResult').className='mascot-result show';
+    launchConfetti(isSpecial ? 200 : 120);
+  } else {
+    document.getElementById('noMatch').className='no-match show';
+    launchSadConfetti();
+  }
+}
+
+// ===================== CONFETTI =====================
+function launchConfetti(count=100) {
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML='';
+  const colors=['#ff6b9d','#c084fc','#60a5fa','#fbbf24','#34d399','#fb923c','#f9a8d4','#a78bfa'];
+  const shapes=['2px','50%','0'];
+  for(let i=0;i<count;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const shape=shapes[Math.floor(Math.random()*shapes.length)];
+    const size=(Math.random()*10+6)+'px';
+    const drift=((Math.random()-0.5)*400)+'px';
+    c.style.cssText=`left:${Math.random()*100}%;width:${size};height:${size};background:${color};border-radius:${shape};--dur:${(Math.random()*2+2.5).toFixed(1)}s;--delay:${(Math.random()*0.8).toFixed(2)}s;--drift:${drift};`;
+    container.appendChild(c);
+  }
+  setTimeout(()=>container.innerHTML='',5000);
+}
+
+// ===================== SAD CONFETTI =====================
+function launchSadConfetti() {
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML='';
+  const sadEmojis = ['😢','💔','😭','😿','🥺','😔','💧','😞','😟','🙁'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    const emoji=sadEmojis[Math.floor(Math.random()*sadEmojis.length)];
+    const size=(Math.random()*14+14)+'px';
+    const drift=((Math.random()-0.5)*300)+'px';
+    c.style.cssText=`left:${Math.random()*100}%;font-size:${size};background:transparent;border-radius:0;width:auto;height:auto;--dur:${(Math.random()*2+3).toFixed(1)}s;--delay:${(Math.random()*1).toFixed(2)}s;--drift:${drift};`;
+    c.textContent=emoji;
+    container.appendChild(c);
+  }
+  setTimeout(()=>container.innerHTML='',6000);
+}
+// ===================== ACTORS LIST =====================
+let activeZodiacFilter = '';
+
+function renderActorsList(textFilter='', zodiacFilter='') {
+  const list = document.getElementById('actorsList');
+  const filtered = actors.filter(a=>{
+    const matchText = !textFilter || a.name.toLowerCase().includes(textFilter.toLowerCase());
+    const matchZodiac = !zodiacFilter || a.sign === zodiacFilter;
+    return matchText && matchZodiac;
+  });
+  list.innerHTML = filtered.map((a)=>{
+    return `<div class="actor-card" onclick="toggleActorCard(this)">
+      <div class="card-top">
+        <div class="actor-avatar">${getActorMascotaEmoji(a.name)}</div>
+        <div>
+          <div class="actor-card-name">${a.name}</div>
+          <div class="actor-card-realname">${a.real}</div>
+          <div class="actor-card-birth">🎂 ${a.birth}</div>
+        </div>
+      </div>
+      <div class="actor-card-badges">
+        <span class="badge badge-zodiac">${ZODIAC_SYMBOLS[a.sign]} ${a.sign}</span>
+        <span class="badge badge-ship">💕 ${a.ship}</span>
+        ${a.group!=='GMMTV'?`<span class="badge badge-group">🎵 ${a.group}</span>`:''}
+      </div>
+      <div class="actor-card-desc">${a.desc}</div>
+      <div class="expand-icon">▾</div>
+    </div>`;
+  }).join('') || '<div style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1">No se encontraron actores con ese filtro 🔍</div>';
+}
+
+function renderZodiacFilterBar() {
+  const bar = document.getElementById('zodiacFilterBar');
+  if(!bar) return;
+  const signs = ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
+  bar.innerHTML = `<button class="zodiac-filter-btn active" onclick="setZodiacFilter('',this)">✨ Todos</button>` +
+    signs.map(s=>`<button class="zodiac-filter-btn" onclick="setZodiacFilter('${s}',this)">${ZODIAC_EMOJIS[s]} ${s}</button>`).join('');
+}
+
+function setZodiacFilter(sign, el) {
+  activeZodiacFilter = sign;
+  document.querySelectorAll('.zodiac-filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderActorsList(document.getElementById('searchActors2').value, sign);
+}
+
+function filterActorCards() {
+  renderActorsList(document.getElementById('searchActors2').value, activeZodiacFilter);
+}
+
+function toggleActorCard(el) { el.classList.toggle('open'); }
+
+// ===================== MASCOTAS =====================
+// ===================== MASCOTAS ALBUM =====================
+// Set of unlocked mascota indices (persisted in sessionStorage)
+function loadUnlocked() {
+  try { return new Set(JSON.parse(sessionStorage.getItem('gmmtv_unlocked') || '[]')); }
+  catch { return new Set(); }
+}
+function saveUnlocked(set) {
+  try { sessionStorage.setItem('gmmtv_unlocked', JSON.stringify([...set])); } catch {}
+}
+let unlockedMascotas = loadUnlocked();
+
+function unlockMascota(name) {
+  const idx = mascotas.findIndex(m => m.name === name);
+  if (idx === -1) return false;
+  const isNew = !unlockedMascotas.has(idx);
+  if (isNew) {
+    unlockedMascotas.add(idx);
+    saveUnlocked(unlockedMascotas);
+    refreshAlbumProgress();
+    // Animate the newly unlocked tile if album is visible
+    const tile = document.querySelector(`.mascota-tile[data-idx="${idx}"]`);
+    if (tile) {
+      tile.classList.remove('locked');
+      tile.classList.add('just-unlocked');
+      renderMascotaTile(tile, mascotas[idx], idx);
+    }
+  }
+  return isNew;
+}
+
+function unlockMascotaByShipKey(a1Name, a2Name) {
+  mascotas.forEach((m, idx) => {
+    if (m.shipKey.includes(a1Name) && m.shipKey.includes(a2Name)) {
+      unlockedMascotas.add(idx);
+      saveUnlocked(unlockedMascotas);
+    }
+  });
+  refreshAlbumProgress();
+  renderMascotas(currentMascotaFilter);
+}
+
+let currentMascotaFilter = 'all';
+
+function refreshAlbumProgress() {
+  const total = mascotas.length;
+  const unlocked = unlockedMascotas.size;
+  const el = document.getElementById('albumUnlockedCount');
+  const tot = document.getElementById('albumTotalCount');
+  const bar = document.getElementById('albumProgressBar');
+  if (el) el.textContent = unlocked;
+  if (tot) tot.textContent = total;
+  if (bar) bar.style.width = (unlocked / total * 100) + '%';
+}
+
+function renderMascotaTile(tile, m, realIdx) {
+  const statusColors = {active:'rgba(52,211,153,0.15)',inactive:'rgba(251,191,36,0.15)',special:'rgba(192,132,252,0.15)'};
+  const statusText   = {active:'✅ Activa',inactive:'💛 Separados',special:'✨ Especial'};
+  const statusCol    = {active:'var(--green)',inactive:'var(--yellow)',special:'var(--purple)'};
+  tile.innerHTML = `
+    <span class="m-emoji">${m.emoji}</span>
+    <div class="m-name">${m.name}</div>
+    <div class="m-ship">${m.ship}</div>
+    <div class="m-status-badge" style="background:${statusColors[m.status]};color:${statusCol[m.status]};border:1px solid ${statusCol[m.status]}40">${statusText[m.status]}</div>
+    <div class="m-bday">🎂 ${m.birthday}</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">Clic para más info ✨</div>`;
+  tile.onclick = () => openMascotaModal(realIdx);
+  tile.classList.remove('locked');
+}
+
+function renderMascotas(filter = 'all') {
+  currentMascotaFilter = filter;
+  const grid = document.getElementById('mascotasGrid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? mascotas : mascotas.filter(m => m.status === filter);
+  grid.innerHTML = '';
+
+  filtered.forEach(m => {
+    const realIdx = mascotas.indexOf(m);
+    const isUnlocked = unlockedMascotas.has(realIdx);
+    const tile = document.createElement('div');
+    tile.className = 'mascota-tile' + (isUnlocked ? '' : ' locked');
+    tile.dataset.idx = realIdx;
+
+    if (isUnlocked) {
+      renderMascotaTile(tile, m, realIdx);
+    } else {
+      tile.innerHTML = `
+        <div class="lock-overlay">
+          <span class="lock-silhouette">${m.emoji}</span>
+          <span class="lock-icon">🔒</span>
+          <div class="lock-label">Descúbrela en el<br>Ship Matcher o la Ruleta</div>
+        </div>`;
+    }
+    grid.appendChild(tile);
+  });
+  refreshAlbumProgress();
+}
+
+function filterMascotas(type, el) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderMascotas(type);
+}
+
+// ===================== MASCOTA POPUP =====================
+function openMascotaModal(idx) {
+  const m = mascotas[idx];
+  const statusColors = {active:'rgba(52,211,153,0.15)',inactive:'rgba(251,191,36,0.15)',special:'rgba(192,132,252,0.15)'};
+  const statusText = {active:'✅ Ship Activo',inactive:'💛 Dupla Separada',special:'✨ Mascota Especial'};
+  const statusTextColor = {active:'var(--green)',inactive:'var(--yellow)',special:'var(--purple)'};
+
+  // Build parents tags
+  const parentTags = m.shipKey.map(name=>{
+    const actor = actors.find(a=>a.name===name);
+    const em = actor ? ZODIAC_EMOJIS[actor.sign]||'⭐' : '⭐';
+    const sign = actor ? actor.sign : '';
+    return `<div class="mascota-modal-parent-tag"><span>${em}</span>${name.split(' ')[0]} <span style="font-size:11px;color:var(--muted);font-weight:400">${sign}</span></div>`;
+  }).join('');
+
+  document.getElementById('mascotaModalContent').innerHTML = `
+    <span class="mascota-modal-emoji">${m.emoji}</span>
+    <div class="mascota-modal-name">${m.name}</div>
+    <div class="mascota-modal-ship">${m.ship}</div>
+    <div class="mascota-modal-bday">🎂 Cumpleaños: ${m.birthday}</div>
+    <div class="mascota-modal-desc">${m.desc}</div>
+    <div class="mascota-modal-status" style="background:${statusColors[m.status]};color:${statusTextColor[m.status]};border:1px solid ${statusTextColor[m.status]}40">${statusText[m.status]}</div>
+    ${m.shipKey.length>0?`<div class="mascota-modal-parents">${parentTags}</div>`:''}
+  `;
+  document.getElementById('mascotaModal').classList.add('show');
+}
+
+function closeMascotaModal(e) {
+  if(e.target.id==='mascotaModal') document.getElementById('mascotaModal').classList.remove('show');
+}
+
+// ===================== GRAPH / ZODIAC =====================
+
+// Color palettes
+const SHIP_COLORS = {
+  'Solista':      '#a78bfa',
+  'WinnySatang':  '#fb923c',
+  'ForceBook':    '#ef4444',
+  'MilkLove':     '#f472b6',
+  'FirstKhaotung':'#f97316',
+  'JimmySea':     '#34d399',
+  'NamtanFilm':   '#60a5fa',
+  'TayNew':       '#38bdf8',
+  'OffGun':       '#4ade80',
+  'EarthMix':     '#22d3ee',
+  'PondPhuwin':   '#c084fc',
+  'JoongDunk':    '#fbbf24',
+  'GeminiFourth': '#e879f9',
+  'MarkOhm':      '#94a3b8',
+  'PerthSanta':   '#ff6b9d',
+  'KristSingto':  '#818cf8',
+  'BounPrem':     '#a3e635',
+  'WilliamEst / LYKN': '#f59e0b',
+  'WilliamEst':   '#f59e0b',
+  'JuniorMark':   '#67e8f9',
+  'SeaKeen':      '#86efac',
+  'EmiBonnie':    '#f9a8d4',
+  'JossGawin':    '#fdba74',
+  'AouBoom':      '#d8b4fe',
+  'NaniSky':      '#fcd34d',
+  'GreatInn':     '#6ee7b7',
+  'PerthChimon':  '#fca5a5',
+  'OhmLeng':      '#7dd3fc',
+  'LYKN':         '#f59e0b',
+};
+
+const ZODIAC_COLORS = {
+  'Aries':'#ef4444','Tauro':'#22c55e','Géminis':'#eab308','Cáncer':'#60a5fa',
+  'Leo':'#f97316','Virgo':'#84cc16','Libra':'#ec4899','Escorpio':'#8b5cf6',
+  'Sagitario':'#06b6d4','Capricornio':'#6b7280','Acuario':'#3b82f6','Piscis':'#a855f7'
+};
+
+let graphState = {
+  nodes: [],
+  edges: [],
+  filter: 'all',
+  signFilter: '',
+  colorMode: 'ship',
+  hoveredNode: null,
+  selectedNode: null,
+  // physics
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  dragging: false,
+  dragStartX: 0,
+  dragStartY: 0,
+  dragNode: null,
+  animFrame: null,
+  width: 900,
+  height: 560,
+  initialized: false,
+};
+
+function initGraph() {
+  if (graphState.initialized) { resizeGraph(); return; }
+  graphState.initialized = true;
+
+  buildGraphData();
+  setupCanvas();
+  populateSignFilter();
+  buildLegend();
+  runSimulation();
+}
+
+function buildGraphData() {
+  // Nodes
+  graphState.nodes = actors.map((a, i) => ({
+    id: i,
+    actor: a,
+    x: Math.random(),
+    y: Math.random(),
+    vx: 0,
+    vy: 0,
+    r: 18,
+  }));
+
+  // Edges: connect actors sharing the same ship (not solo/LYKN group)
+  graphState.edges = [];
+  const shipGroups = {};
+  actors.forEach((a, i) => {
+    const shipKey = a.ship.trim();
+    if (shipKey === 'Solista') return;
+    if (!shipGroups[shipKey]) shipGroups[shipKey] = [];
+    shipGroups[shipKey].push(i);
+  });
+  Object.values(shipGroups).forEach(group => {
+    for (let i = 0; i < group.length; i++) {
+      for (let j = i + 1; j < group.length; j++) {
+        graphState.edges.push({ source: group[i], target: group[j], ship: actors[group[i]].ship });
+      }
+    }
+  });
+}
+
+function setupCanvas() {
+  const wrap = document.getElementById('graphCanvasWrap');
+  const canvas = document.getElementById('graphCanvas');
+  const dpr = window.devicePixelRatio || 1;
+
+  function resize() {
+    const w = wrap.clientWidth;
+    const h = Math.max(420, Math.min(600, window.innerHeight * 0.6));
+    graphState.width = w;
+    graphState.height = h;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); drawGraph(); });
+
+  // Spread nodes initially
+  graphState.nodes.forEach(n => {
+    n.x = graphState.width * (0.1 + Math.random() * 0.8);
+    n.y = graphState.height * (0.1 + Math.random() * 0.8);
+  });
+
+  // Events
+  canvas.addEventListener('mousemove', onGraphMouseMove);
+  canvas.addEventListener('mouseleave', onGraphMouseLeave);
+  canvas.addEventListener('click', onGraphClick);
+  canvas.addEventListener('mousedown', onGraphMouseDown);
+  canvas.addEventListener('mouseup', onGraphMouseUp);
+  canvas.addEventListener('wheel', onGraphWheel, { passive: false });
+
+  // Touch support
+  canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+  canvas.addEventListener('touchmove', onTouchMove, { passive: false });
+  canvas.addEventListener('touchend', onTouchEnd);
+}
+
+function resizeGraph() {
+  const wrap = document.getElementById('graphCanvasWrap');
+  const canvas = document.getElementById('graphCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const w = wrap.clientWidth;
+  const h = Math.max(420, Math.min(600, window.innerHeight * 0.6));
+  graphState.width = w;
+  graphState.height = h;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  drawGraph();
+}
+
+// ── Force simulation — gentle drift + soft bubble collision ──
+let simTick = 0;
+let lastDragX = 0, lastDragY = 0;
+let dragVelX = 0, dragVelY = 0;
+
+function runSimulation() {
+  // Gentle random initial drift — slow, like floating dust particles
+  graphState.nodes.forEach(n => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 0.25 + Math.random() * 0.45;
+    n.vx = Math.cos(angle) * speed;
+    n.vy = Math.sin(angle) * speed;
+  });
+
+  function tick() {
+    simTick++;
+    const nodes = graphState.nodes;
+    const edges = graphState.edges;
+    const W = graphState.width || 900;
+    const H = graphState.height || 560;
+
+    // ── 1. Soft bubble collision only when touching ──
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[j].x - nodes[i].x;
+        const dy = nodes[j].y - nodes[i].y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 0.1;
+        const minDist = nodes[i].r + nodes[j].r + 4;
+
+        if (dist < minDist) {
+          // Push apart to resolve overlap
+          const overlap = (minDist - dist) / 2;
+          const nx = dx / dist, ny = dy / dist;
+          if (nodes[i] !== graphState.dragNode) { nodes[i].x -= nx * overlap * 0.5; nodes[i].y -= ny * overlap * 0.5; }
+          if (nodes[j] !== graphState.dragNode) { nodes[j].x += nx * overlap * 0.5; nodes[j].y += ny * overlap * 0.5; }
+
+          // Soft elastic velocity exchange — gentle, not explosive
+          const relVx = nodes[j].vx - nodes[i].vx;
+          const relVy = nodes[j].vy - nodes[i].vy;
+          const dot = relVx * nx + relVy * ny;
+          if (dot < 0) {
+            const impulse = dot * 0.45; // soft restitution
+            if (nodes[i] !== graphState.dragNode) { nodes[i].vx += impulse * nx; nodes[i].vy += impulse * ny; }
+            if (nodes[j] !== graphState.dragNode) { nodes[j].vx -= impulse * nx; nodes[j].vy -= impulse * ny; }
+          }
+        }
+      }
+    }
+
+    // ── 2. Very light ship spring — just a gentle tug, not bouncy ──
+    edges.forEach(e => {
+      const s = nodes[e.source], t = nodes[e.target];
+      const dx = t.x - s.x, dy = t.y - s.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 0.1;
+      const ideal = 130;
+      // Only attract, don't repel — so they float apart naturally
+      if (dist > ideal) {
+        const force = (dist - ideal) * 0.004;
+        const fx = (dx / dist) * force, fy = (dy / dist) * force;
+        if (s !== graphState.dragNode) { s.vx += fx; s.vy += fy; }
+        if (t !== graphState.dragNode) { t.vx -= fx; t.vy -= fy; }
+      }
+    });
+
+    // ── 3. Integrate + wall bounce ──
+    nodes.forEach(n => {
+      if (n === graphState.dragNode) return;
+
+      // High damping = slow graceful drift, low damping = fast after fling
+      // We use adaptive damping: slow down more the faster they go
+      const spd = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
+      const damp = spd > 1.5 ? 0.97 : 0.999; // slow down fast nodes, preserve slow drift
+      n.vx *= damp;
+      n.vy *= damp;
+
+      // Hard cap — no node faster than 6px/frame
+      if (spd > 6) { n.vx = (n.vx / spd) * 6; n.vy = (n.vy / spd) * 6; }
+
+      // Minimum drift — nodes never fully stop, always float
+      if (spd < 0.08) {
+        const ang = Math.random() * Math.PI * 2;
+        n.vx += Math.cos(ang) * 0.06;
+        n.vy += Math.sin(ang) * 0.06;
+      }
+
+      n.x += n.vx;
+      n.y += n.vy;
+
+      // Wall bounce — soft, lose some energy
+      const pad = n.r + 2;
+      if (n.x < pad)      { n.x = pad;     n.vx =  Math.abs(n.vx) * 0.6; }
+      if (n.x > W - pad)  { n.x = W - pad; n.vx = -Math.abs(n.vx) * 0.6; }
+      if (n.y < pad)      { n.y = pad;     n.vy =  Math.abs(n.vy) * 0.6; }
+      if (n.y > H - pad)  { n.y = H - pad; n.vy = -Math.abs(n.vy) * 0.6; }
+    });
+
+    drawGraph();
+    graphState.animFrame = requestAnimationFrame(tick);
+  }
+  graphState.animFrame = requestAnimationFrame(tick);
+}
+
+// ── Drawing ──
+function getNodeColor(node) {
+  if (graphState.colorMode === 'zodiac') {
+    return ZODIAC_COLORS[node.actor.sign] || '#9370db';
+  }
+  const ship = node.actor.ship.split(' / ')[0];
+  return SHIP_COLORS[ship] || '#9370db';
+}
+
+function isNodeVisible(node) {
+  const { filter, signFilter } = graphState;
+  const a = node.actor;
+  if (signFilter && a.sign !== signFilter) return false;
+  if (filter === 'ship') return a.ship !== 'Solista' && a.group !== 'LYKN';
+  if (filter === 'solo') return a.ship === 'Solista';
+  if (filter === 'lykn') return a.group === 'LYKN';
+  return true;
+}
+
+function drawGraph() {
+  const canvas = document.getElementById('graphCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = graphState.width, H = graphState.height;
+
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  // Background gradient
+  const bg = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
+  bg.addColorStop(0, '#1a1035');
+  bg.addColorStop(1, '#0f0a1e');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.translate(graphState.panX, graphState.panY);
+  ctx.scale(graphState.zoom, graphState.zoom);
+
+  const hovId = graphState.hoveredNode;
+  const visibleNodeIds = new Set(graphState.nodes.filter(isNodeVisible).map(n => n.id));
+
+  // Connected node IDs when hovering (ship connections)
+  let connectedIds = new Set();
+  let zodiacConnectedIds = new Set();
+  if (hovId !== null) {
+    connectedIds.add(hovId);
+    graphState.edges.forEach(e => {
+      if (e.source === hovId) connectedIds.add(e.target);
+      if (e.target === hovId) connectedIds.add(e.source);
+    });
+    // Zodiac connections
+    const hovSign = graphState.nodes[hovId]?.actor?.sign;
+    if (hovSign) {
+      graphState.nodes.forEach(n => {
+        if (visibleNodeIds.has(n.id) && n.actor.sign === hovSign) zodiacConnectedIds.add(n.id);
+      });
+    }
+  }
+  const allHighlighted = new Set([...connectedIds, ...zodiacConnectedIds]);
+
+  // ── Draw zodiac web lines (very fine, spider-web style) ──
+  // Group visible nodes by sign
+  const bySign = {};
+  graphState.nodes.forEach(n => {
+    if (!visibleNodeIds.has(n.id)) return;
+    const s = n.actor.sign;
+    if (!bySign[s]) bySign[s] = [];
+    bySign[s].push(n);
+  });
+  Object.entries(bySign).forEach(([sign, group]) => {
+    if (group.length < 2) return;
+    const col = ZODIAC_COLORS[sign] || '#9370db';
+    for (let i = 0; i < group.length; i++) {
+      for (let j = i + 1; j < group.length; j++) {
+        const a = group[i], b = group[j];
+        const isZodiacHov = hovId !== null && zodiacConnectedIds.has(a.id) && zodiacConnectedIds.has(b.id);
+        const isDimmed = hovId !== null && !isZodiacHov;
+        if (isDimmed) continue; // hide zodiac lines for non-hovered when something is hovered
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        if (isZodiacHov) {
+          ctx.strokeStyle = col + 'bb';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 5]);
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = col;
+        } else {
+          ctx.strokeStyle = col + '22';
+          ctx.lineWidth = 0.5;
+          ctx.setLineDash([2, 6]);
+          ctx.shadowBlur = 0;
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.shadowBlur = 0;
+      }
+    }
+  });
+
+  // Draw ship edges
+  graphState.edges.forEach(e => {
+    const s = graphState.nodes[e.source], t = graphState.nodes[e.target];
+    if (!visibleNodeIds.has(s.id) || !visibleNodeIds.has(t.id)) return;
+
+    const isHighlighted = hovId !== null && connectedIds.has(s.id) && connectedIds.has(t.id);
+    const isDimmed = hovId !== null && !isHighlighted;
+
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.lineTo(t.x, t.y);
+
+    if (isDimmed) {
+      ctx.strokeStyle = 'rgba(147,112,219,0.06)';
+      ctx.lineWidth = 0.8;
+    } else if (isHighlighted) {
+      const col = SHIP_COLORS[e.ship] || '#c084fc';
+      ctx.strokeStyle = col + 'cc';
+      ctx.lineWidth = 2.5;
+      // glow
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = col;
+    } else {
+      ctx.strokeStyle = 'rgba(147,112,219,0.18)';
+      ctx.lineWidth = 1;
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  });
+
+  // Draw nodes
+  graphState.nodes.forEach(n => {
+    if (!visibleNodeIds.has(n.id)) return;
+
+    const isHov = n.id === hovId;
+    const isConn = hovId !== null && allHighlighted.has(n.id);
+    const isDimmed = hovId !== null && !isConn;
+    const isSel = n.id === graphState.selectedNode;
+
+    const col = getNodeColor(n);
+    const r = isHov ? n.r * 1.35 : (isSel ? n.r * 1.2 : n.r);
+    const alpha = isDimmed ? 0.18 : 1;
+
+    ctx.globalAlpha = alpha;
+
+    // Glow for hovered/selected
+    if (isHov || isSel) {
+      ctx.shadowBlur = isHov ? 22 : 14;
+      ctx.shadowColor = col;
+    }
+
+    // Node circle
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+    const grad = ctx.createRadialGradient(n.x - r*0.3, n.y - r*0.3, 0, n.x, n.y, r);
+    grad.addColorStop(0, col + 'ff');
+    grad.addColorStop(1, col + '88');
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Border
+    ctx.strokeStyle = isHov ? '#fff' : (isSel ? col : col + '66');
+    ctx.lineWidth = isHov ? 2 : (isSel ? 1.5 : 1);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Emoji inside node
+    ctx.font = `${Math.round(r * 0.95)}px serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff';
+    ctx.globalAlpha = isDimmed ? 0.15 : (isHov ? 1 : 0.92);
+    ctx.fillText(n.actor.emoji, n.x, n.y + 1);
+
+    ctx.globalAlpha = 1;
+
+    // Name label below node on hover
+    if (isHov || isSel) {
+      const label = n.actor.name.split(' ')[0];
+      ctx.font = 'bold 11px "Nunito", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      // Background pill
+      const tw = ctx.measureText(label).width;
+      const px = 6, py = 3;
+      ctx.fillStyle = 'rgba(10,6,28,0.85)';
+      ctx.beginPath();
+      ctx.roundRect(n.x - tw/2 - px, n.y + r + 3, tw + px*2, 16 + py, 6);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.fillText(label, n.x, n.y + r + 5);
+    }
+  });
+
+  ctx.restore();
+  ctx.restore();
+}
+
+// ── World coords helper ──
+function canvasToWorld(cx, cy) {
+  return {
+    x: (cx - graphState.panX) / graphState.zoom,
+    y: (cy - graphState.panY) / graphState.zoom,
+  };
+}
+
+function getCanvasXY(canvas, e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+function findNodeAt(wx, wy) {
+  let best = null, bestDist = Infinity;
+  graphState.nodes.forEach(n => {
+    if (!isNodeVisible(n)) return;
+    const dx = wx - n.x, dy = wy - n.y;
+    const d = Math.sqrt(dx*dx + dy*dy);
+    if (d < n.r * 1.4 && d < bestDist) { bestDist = d; best = n; }
+  });
+  return best;
+}
+
+// ── Interaction ──
+function onGraphMouseMove(e) {
+  const canvas = document.getElementById('graphCanvas');
+  const { x: cx, y: cy } = getCanvasXY(canvas, e);
+
+  if (graphState.dragging && !graphState.dragNode) {
+    graphState.panX += cx - graphState.dragStartX;
+    graphState.panY += cy - graphState.dragStartY;
+    graphState.dragStartX = cx;
+    graphState.dragStartY = cy;
+    drawGraph();
+    return;
+  }
+
+  const { x: wx, y: wy } = canvasToWorld(cx, cy);
+
+  if (graphState.dragNode) {
+    // Track velocity for fling
+    dragVelX = wx - lastDragX;
+    dragVelY = wy - lastDragY;
+    lastDragX = wx;
+    lastDragY = wy;
+    graphState.dragNode.x = wx;
+    graphState.dragNode.y = wy;
+    drawGraph();
+    return;
+  }
+
+  const hit = findNodeAt(wx, wy);
+  const tooltip = document.getElementById('graphTooltip');
+
+  if (hit) {
+    canvas.style.cursor = 'pointer';
+    graphState.hoveredNode = hit.id;
+    const a = hit.actor;
+    const mascotaEmoji = getActorMascotaEmoji(a.name);
+    const sameSignCount = graphState.nodes.filter(n2 => isNodeVisible(n2) && n2.actor.sign === a.sign && n2.id !== hit.id).length;
+    const zodiacHint = sameSignCount > 0 ? `<span class="tt-sign">${ZODIAC_SYMBOLS[a.sign]} ${a.sign} · ${sameSignCount} compañero${sameSignCount!==1?'s':''}</span>` : `<span class="tt-sign">${ZODIAC_SYMBOLS[a.sign]} ${a.sign}</span>`;
+    tooltip.innerHTML = `<span class="tt-emoji">${mascotaEmoji}</span><strong>${a.name}</strong><span class="tt-ship">💕 ${a.ship}</span>${zodiacHint}`;
+    const tipX = Math.min(cx + 14, graphState.width - 200);
+    const tipY = Math.max(cy - 60, 8);
+    tooltip.style.left = tipX + 'px';
+    tooltip.style.top = tipY + 'px';
+    tooltip.classList.add('show');
+  } else {
+    canvas.style.cursor = graphState.dragging ? 'grabbing' : 'grab';
+    graphState.hoveredNode = null;
+    tooltip.classList.remove('show');
+  }
+  drawGraph();
+}
+
+function onGraphMouseLeave() {
+  graphState.hoveredNode = null;
+  graphState.dragging = false;
+  graphState.dragNode = null;
+  document.getElementById('graphTooltip').classList.remove('show');
+  drawGraph();
+}
+
+function onGraphMouseDown(e) {
+  const canvas = document.getElementById('graphCanvas');
+  const { x: cx, y: cy } = getCanvasXY(canvas, e);
+  const { x: wx, y: wy } = canvasToWorld(cx, cy);
+  const hit = findNodeAt(wx, wy);
+  if (hit) {
+    graphState.dragNode = hit;
+    hit.vx = 0; hit.vy = 0;
+    lastDragX = wx; lastDragY = wy;
+    dragVelX = 0; dragVelY = 0;
+  } else {
+    graphState.dragging = true;
+    graphState.dragStartX = cx;
+    graphState.dragStartY = cy;
+  }
+}
+
+function onGraphMouseUp(e) {
+  if (graphState.dragNode) {
+    // Fling: give the released node the mouse velocity, amplified
+    const flingScale = 3.5;
+    graphState.dragNode.vx = dragVelX * flingScale;
+    graphState.dragNode.vy = dragVelY * flingScale;
+    // Cap fling speed
+    const spd = Math.sqrt(graphState.dragNode.vx ** 2 + graphState.dragNode.vy ** 2);
+    if (spd > 12) {
+      graphState.dragNode.vx = (graphState.dragNode.vx / spd) * 12;
+      graphState.dragNode.vy = (graphState.dragNode.vy / spd) * 12;
+    }
+    graphState.dragNode = null;
+    dragVelX = 0; dragVelY = 0;
+  }
+  graphState.dragging = false;
+}
+
+function onGraphClick(e) {
+  const canvas = document.getElementById('graphCanvas');
+  const { x: cx, y: cy } = getCanvasXY(canvas, e);
+  const { x: wx, y: wy } = canvasToWorld(cx, cy);
+  const hit = findNodeAt(wx, wy);
+  if (hit) {
+    graphState.selectedNode = hit.id === graphState.selectedNode ? null : hit.id;
+    if (graphState.selectedNode !== null) showGraphProfile(hit.actor);
+    else document.getElementById('graphProfile').style.display = 'none';
+    drawGraph();
+  }
+}
+
+function onGraphWheel(e) {
+  e.preventDefault();
+  const canvas = document.getElementById('graphCanvas');
+  const { x: cx, y: cy } = getCanvasXY(canvas, e);
+  const delta = e.deltaY > 0 ? 0.9 : 1.11;
+  const newZoom = Math.max(0.3, Math.min(3, graphState.zoom * delta));
+  graphState.panX = cx - (cx - graphState.panX) * (newZoom / graphState.zoom);
+  graphState.panY = cy - (cy - graphState.panY) * (newZoom / graphState.zoom);
+  graphState.zoom = newZoom;
+  drawGraph();
+}
+
+// Touch
+let lastTouchDist = 0;
+function onTouchStart(e) {
+  if (e.touches.length === 1) {
+    const t = e.touches[0];
+    const canvas = document.getElementById('graphCanvas');
+    const { x: cx, y: cy } = getCanvasXY(canvas, t);
+    const { x: wx, y: wy } = canvasToWorld(cx, cy);
+    const hit = findNodeAt(wx, wy);
+    if (hit) { graphState.dragNode = hit; }
+    else {
+      graphState.dragging = true;
+      graphState.dragStartX = cx;
+      graphState.dragStartY = cy;
+    }
+  }
+  if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    lastTouchDist = Math.sqrt(dx*dx+dy*dy);
+  }
+}
+function onTouchMove(e) {
+  e.preventDefault();
+  const canvas = document.getElementById('graphCanvas');
+  if (e.touches.length === 1) {
+    const t = e.touches[0];
+    const { x: cx, y: cy } = getCanvasXY(canvas, t);
+    if (graphState.dragNode) {
+      const { x: wx, y: wy } = canvasToWorld(cx, cy);
+      dragVelX = wx - lastDragX;
+      dragVelY = wy - lastDragY;
+      lastDragX = wx; lastDragY = wy;
+      graphState.dragNode.x = wx; graphState.dragNode.y = wy;
+    } else if (graphState.dragging) {
+      graphState.panX += cx - graphState.dragStartX;
+      graphState.panY += cy - graphState.dragStartY;
+      graphState.dragStartX = cx; graphState.dragStartY = cy;
+    }
+    drawGraph();
+  }
+  if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const dist = Math.sqrt(dx*dx+dy*dy);
+    const delta = dist / lastTouchDist;
+    graphState.zoom = Math.max(0.3, Math.min(3, graphState.zoom * delta));
+    lastTouchDist = dist;
+    drawGraph();
+  }
+}
+function onTouchEnd(e) {
+  if (e.touches.length === 0) {
+    if (graphState.dragNode) {
+      // Fling with last tracked velocity
+      const flingScale = 3.5;
+      graphState.dragNode.vx = dragVelX * flingScale;
+      graphState.dragNode.vy = dragVelY * flingScale;
+      const spd = Math.sqrt(graphState.dragNode.vx ** 2 + graphState.dragNode.vy ** 2);
+      if (spd > 12) {
+        graphState.dragNode.vx = (graphState.dragNode.vx / spd) * 12;
+        graphState.dragNode.vy = (graphState.dragNode.vy / spd) * 12;
+      }
+      graphState.dragNode = null;
+      dragVelX = 0; dragVelY = 0;
+    }
+    graphState.dragging = false;
+  }
+}
+
+// ── Profile panel ──
+function showGraphProfile(a) {
+  const panel = document.getElementById('graphProfile');
+  const mascotaEmoji = getActorMascotaEmoji(a.name);
+  document.getElementById('graphProfileContent').innerHTML = `
+    <div class="gp-top">
+      <div class="gp-avatar">${mascotaEmoji}</div>
+      <div>
+        <div class="gp-name">${a.name}</div>
+        <div class="gp-real">${a.real}</div>
+        <div class="gp-birth">🎂 ${a.birth}</div>
+      </div>
+    </div>
+    <div class="gp-badges">
+      <span class="badge badge-zodiac">${ZODIAC_SYMBOLS[a.sign]} ${a.sign}</span>
+      <span class="badge badge-ship">💕 ${a.ship}</span>
+      ${a.group!=='GMMTV'?`<span class="badge badge-group">🎵 ${a.group}</span>`:''}
+    </div>
+    <div class="gp-desc">${a.desc}</div>
+  `;
+  panel.style.display = 'block';
+}
+
+// ── Filters ──
+function graphFilter(type, el) {
+  graphState.filter = type;
+  document.querySelectorAll('.gf-btn').forEach(b => {
+    if (['all','ship','solo','lykn'].some(k => b.textContent.toLowerCase().includes(k === 'all' ? 'todos' : k === 'ship' ? 'ship' : k === 'solo' ? 'solista' : 'lykn'))) {
+      b.classList.remove('active');
+    }
+  });
+  el.classList.add('active');
+  drawGraph();
+}
+
+function graphFilterSign(val) {
+  graphState.signFilter = val;
+  drawGraph();
+}
+
+function setColorMode(mode, el) {
+  graphState.colorMode = mode;
+  document.querySelectorAll('#colorByShipBtn,#colorByZodiacBtn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  buildLegend();
+  drawGraph();
+}
+
+// ── Shake all bubbles ──
+function shakeAllNodes() {
+  graphState.nodes.forEach(n => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 3 + Math.random() * 5;
+    n.vx += Math.cos(angle) * speed;
+    n.vy += Math.sin(angle) * speed;
+  });
+}
+
+// ── Populate sign select ──
+function populateSignFilter() {
+  const sel = document.getElementById('zodiacSignFilter');
+  if (!sel) return;
+  const signs = ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
+  signs.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s;
+    opt.textContent = `${ZODIAC_EMOJIS[s]} ${s}`;
+    sel.appendChild(opt);
+  });
+}
+
+// ── Legend ──
+function buildLegend() {
+  const leg = document.getElementById('graphLegend');
+  if (!leg) return;
+  // Always add zodiac web explanation first
+  const webNote = `<div class="legend-item" style="color:var(--muted);font-style:italic;font-size:10px;width:100%;margin-bottom:4px">- - Líneas punteadas = mismo signo zodiacal &nbsp;|&nbsp; —— Líneas sólidas = ship</div>`;
+  if (graphState.colorMode === 'ship') {
+    const shown = {};
+    actors.forEach(a => {
+      const key = a.ship.split(' / ')[0];
+      if (!shown[key]) shown[key] = SHIP_COLORS[key] || '#9370db';
+    });
+    leg.innerHTML = webNote + Object.entries(shown).map(([ship, col]) =>
+      `<div class="legend-item"><div class="legend-dot" style="background:${col}"></div>${ship}</div>`
+    ).join('');
+  } else {
+    leg.innerHTML = webNote + Object.entries(ZODIAC_COLORS).map(([sign, col]) =>
+      `<div class="legend-item"><div class="legend-dot" style="background:${col}"></div>${ZODIAC_EMOJIS[sign]} ${sign}</div>`
+    ).join('');
+  }
+}
+
+
+// ===================== SERIES =====================
+function renderSeries() {
+  const grid = document.getElementById('seriesGrid');
+  grid.innerHTML = series.map(s=>`
+    <div class="series-card">
+      <div class="series-genre">${s.genre}</div>
+      <div class="series-title">${s.title}</div>
+      <div class="series-actors">👥 ${s.actors}</div>
+      <div class="series-desc">${s.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ===================== MODAL =====================
+function closeModal(e) {
+  if(e.target.id==='modal') document.getElementById('modal').classList.remove('show');
+}
+
+// ===================== SHIP ROULETTE =====================
+let rouletteRunning = false;
+let rouletteTimer1 = null;
+let rouletteTimer2 = null;
+let rouletteStop1 = null;
+let rouletteStop2 = null;
+
+function startRoulette() {
+  if (rouletteRunning) return;
+  rouletteRunning = true;
+
+  // Reset result area
+  resetResult();
+  clearAll(false);
+
+  const btn = document.getElementById('rouletteBtn');
+  btn.disabled = true;
+  btn.textContent = '🎰 Girando...';
+
+  // Show the slot machine display
+  const display = document.getElementById('rouletteDisplay');
+  display.classList.add('active', 'spinning-active');
+  document.getElementById('rouletteLabel').textContent = '¡Girando la ruleta!';
+
+  // Reset slots to spinning state
+  const slot1 = document.getElementById('rslot1');
+  const slot2 = document.getElementById('rslot2');
+  slot1.className = 'roulette-slot spinning';
+  slot2.className = 'roulette-slot spinning';
+
+  // Pick two distinct random actors as final result
+  const idx1 = Math.floor(Math.random() * actors.length);
+  let idx2;
+  do { idx2 = Math.floor(Math.random() * actors.length); } while (idx2 === idx1);
+  const finalA = actors[idx1];
+  const finalB = actors[idx2];
+
+  // Spin slot 1 fast for 2.2s then lock
+  let spin1Frame = 0;
+  rouletteTimer1 = setInterval(() => {
+    const randA = actors[Math.floor(Math.random() * actors.length)];
+    updateSlot('rslot1', randA.emoji, randA.name.split(' ')[0], randA.sign);
+    spin1Frame++;
+  }, 80);
+
+  // Spin slot 2 slightly slower, lock 600ms after slot 1
+  rouletteTimer2 = setInterval(() => {
+    const randB = actors[Math.floor(Math.random() * actors.length)];
+    updateSlot('rslot2', randB.emoji, randB.name.split(' ')[0], randB.sign);
+  }, 95);
+
+  // Stop slot 1 after 2200ms
+  rouletteStop1 = setTimeout(() => {
+    clearInterval(rouletteTimer1);
+    updateSlot('rslot1', finalA.emoji, finalA.name, finalA.sign);
+    slot1.className = 'roulette-slot locked';
+    // Small bounce
+    slot1.style.transform = 'scale(1.08)';
+    setTimeout(() => slot1.style.transform = '', 180);
+  }, 2200);
+
+  // Stop slot 2 after 2900ms
+  rouletteStop2 = setTimeout(() => {
+    clearInterval(rouletteTimer2);
+    updateSlot('rslot2', finalB.emoji, finalB.name, finalB.sign);
+    slot2.className = 'roulette-slot locked';
+    slot2.style.transform = 'scale(1.08)';
+    setTimeout(() => slot2.style.transform = '', 180);
+    display.classList.remove('spinning-active');
+
+    // Reveal result after 500ms
+    setTimeout(() => {
+      revealRouletteResult(idx1, idx2, finalA, finalB);
+    }, 500);
+  }, 2900);
+}
+
+function updateSlot(slotId, emoji, name, sub) {
+  document.getElementById(slotId + '-emoji').textContent = emoji;
+  document.getElementById(slotId + '-name').textContent = name;
+  document.getElementById(slotId + '-sub').textContent = sub;
+}
+
+function revealRouletteResult(idx1, idx2, finalA, finalB) {
+  const label = document.getElementById('rouletteLabel');
+
+  // Check if valid ship
+  const found = mascotas.find(m =>
+    m.shipKey.includes(finalA.name) && m.shipKey.includes(finalB.name)
+  );
+
+  if (found) {
+    label.innerHTML = `<span style="color:var(--pink)">💕 ¡Ship encontrado! — ${found.name}</span>`;
+    // 🔓 Unlock mascota in album
+    unlockMascotaByShipKey(finalA.name, finalB.name);
+    // Load into main slots and trigger match animation
+    setTimeout(() => {
+      setSlot('slot1', idx1);
+      setSlot('slot2', idx2);
+      doMatch();
+    }, 300);
+  } else {
+    label.innerHTML = `<span style="color:var(--muted)">💔 ¡Sin ship! Intenta otra vez</span>`;
+    launchSadConfetti();
+    const display = document.getElementById('rouletteDisplay');
+    display.style.animation = 'rouletteShake 0.5s ease';
+    setTimeout(() => { display.style.animation = ''; }, 500);
+  }
+
+  // Re-enable button
+  setTimeout(() => {
+    rouletteRunning = false;
+    const btn = document.getElementById('rouletteBtn');
+    btn.disabled = false;
+    btn.textContent = '🎰 ¡Sorpréndeme!';
+  }, 1200);
+}
+</script>
+</body>
+</html>
