@@ -1020,8 +1020,13 @@
     border-radius:18px;
     padding:22px;
     transition:all 0.3s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
   }
-  .series-card:hover { border-color:var(--green); transform:translateY(-3px); }
+  .series-card:hover { border-color:var(--green); transform:translateY(-4px); box-shadow:0 12px 32px rgba(52,211,153,0.15); }
+  .series-card::after { content:'Ver más ▸'; position:absolute; bottom:14px; right:16px; font-size:10px; font-weight:800; color:var(--green); opacity:0; transition:opacity 0.2s; }
+  .series-card:hover::after { opacity:1; }
   .series-genre {
     font-size:10px;
     font-weight:700;
@@ -1038,7 +1043,7 @@
     color:var(--text);
   }
   .series-actors { font-size:12px; color:var(--pink); font-weight:700; margin-bottom:8px; }
-  .series-desc { font-size:12px; color:rgba(240,230,255,0.65); line-height:1.7; }
+  .series-desc { font-size:12px; color:rgba(240,230,255,0.65); line-height:1.7; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 
   @keyframes fadeIn {
     from{opacity:0;transform:translateY(10px);}
@@ -1452,6 +1457,7 @@
   <button class="tab-btn" onclick="showSection('actores')">⭐ Actores</button>
   <button class="tab-btn" onclick="showSection('zodiac')">♈ Zodiaco</button>
   <button class="tab-btn" onclick="showSection('series')">🎬 Series</button>
+    <button class="tab-btn" onclick="showSection('tienda')" style="background:linear-gradient(135deg,#ff6b9d,#fb923c);border-color:transparent;color:white">👜 Tienda</button>
 </nav>
 
 <!-- ============ SHIP MATCHER ============ -->
@@ -1598,6 +1604,22 @@
 <!-- ============ ACTORES ============ -->
 <section class="section" id="section-actores">
   <div class="actors-section">
+
+    <!-- ACTOR DEL DIA -->
+    <div id="actorDelDia" style="background:linear-gradient(135deg,#1e1040 0%,#2a1660 60%,#1a0a2e 100%);border:1px solid rgba(192,132,252,0.3);border-radius:24px;padding:28px 24px;margin-bottom:36px;position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0.05) 50%,transparent 70%);animation:cardShimmer 3s ease-in-out infinite;pointer-events:none"></div>
+      <div style="position:absolute;top:16px;right:16px;background:linear-gradient(135deg,#ff6b9d,#c084fc);color:#fff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px">⭐ Actor del Día</div>
+      <div id="addEmoji" style="font-size:72px;line-height:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,0.5));flex-shrink:0">🌟</div>
+      <div style="flex:1;min-width:200px">
+        <div id="addName" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;background:linear-gradient(135deg,#fff,#c084fc,#ff6b9d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px"></div>
+        <div id="addReal" style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:10px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="addBadges"></div>
+        <div id="addFact" style="font-size:14px;color:rgba(240,230,255,0.85);line-height:1.7;border-left:3px solid #c084fc;padding-left:12px"></div>
+      </div>
+      <button onclick="newActorDelDia()" style="background:rgba(192,132,252,0.15);border:1px solid rgba(192,132,252,0.35);color:#c084fc;border-radius:14px;padding:10px 18px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;transition:all 0.2s;white-space:nowrap;flex-shrink:0" onmouseover="this.style.background='rgba(192,132,252,0.28)'" onmouseout="this.style.background='rgba(192,132,252,0.15)'">🔀 Otro actor</button>
+    </div>
+
+
     <div class="actors-controls">
       <div class="actors-controls-top">
         <h2 style="font-family:'Syne',sans-serif;font-size:24px;color:var(--purple)">⭐ Actores GMMTV</h2>
@@ -1608,6 +1630,7 @@
     <div class="actors-list" id="actorsList"></div>
   </div>
 </section>
+
 
 <!-- ============ ZODIAC / GRAFO ============ -->
 <section class="section" id="section-zodiac">
@@ -1668,7 +1691,56 @@
     <div class="section-header">
       <h2>🎬 Series Recomendadas</h2>
     </div>
+    <!-- Botones de fuentes -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px">
+      <a href="https://www.bloglabanana.com/2020/09/f4thailand-tailandia-bright-win-nani-dew.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;border-radius:20px;padding:8px 18px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(251,191,36,0.25)'" onmouseout="this.style.background='rgba(251,191,36,0.12)'">🍌 BA NA NA</a>
+      <a href="https://www.boyslovetalk.com/p/5-cosas-que-debes-saber-sobre-235" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.35);color:#60a5fa;border-radius:20px;padding:8px 18px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(96,165,250,0.25)'" onmouseout="this.style.background='rgba(96,165,250,0.12)'">🏳️‍🌈 Boys Love Talk</a>
+    </div>
     <div class="series-grid" id="seriesGrid"></div>
+  </div>
+</section>
+
+<!-- Series Modal -->
+<div id="seriesModal" onclick="if(event.target===this)closeSeriesModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:10000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+  <div style="background:linear-gradient(145deg,#1a1035,#241848);border:1px solid rgba(192,132,252,0.3);border-radius:24px;padding:32px 28px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;position:relative;animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1)">
+    <button onclick="closeSeriesModal()" style="position:absolute;top:16px;right:16px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center">✕</button>
+    <div id="seriesModalContent"></div>
+  </div>
+</div>
+
+
+<!-- ============ TIENDA ============ -->
+<section class="section" id="section-tienda">
+  <div style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;position:relative;z-index:5">
+    <div style="background:linear-gradient(145deg,#1a1035,#241848,#1a1035);border:1px solid rgba(192,132,252,0.25);border-radius:28px;padding:48px 36px;max-width:500px;width:100%;text-align:center;position:relative;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.5)">
+      <!-- shimmer -->
+      <div style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0.04) 50%,transparent 70%);animation:cardShimmer 4s ease-in-out infinite;pointer-events:none;border-radius:28px"></div>
+      <!-- glow blobs -->
+      <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,107,157,0.18),transparent 70%);pointer-events:none"></div>
+      <div style="position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(192,132,252,0.15),transparent 70%);pointer-events:none"></div>
+
+      <div style="font-size:72px;margin-bottom:20px;filter:drop-shadow(0 8px 20px rgba(255,107,157,0.4))">👜</div>
+
+      <h2 style="font-family:'Syne',sans-serif;font-size:38px;font-weight:800;background:linear-gradient(135deg,#ff6b9d,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1.1">Nuvella<br>Bolsos</h2>
+
+      <p style="font-size:14px;color:rgba(240,230,255,0.7);line-height:1.8;margin:20px 0 8px">
+        Carteras y bolsos de diseño único hechos con amor 🤍
+      </p>
+      <p style="font-size:13px;color:rgba(192,132,252,0.7);line-height:1.7;margin-bottom:28px">
+        Visita nuestra tienda en Instagram para ver toda la colección, precios y disponibilidad.<br>
+        <span style="font-size:11px;color:rgba(240,230,255,0.35);font-style:italic">Esta página es un apoyo voluntario — solo entra si quieres 💜</span>
+      </p>
+
+      <a href="https://www.instagram.com/nuvellabolsos/" target="_blank" rel="noopener"
+        style="display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;background:linear-gradient(135deg,#ff6b9d,#fb923c);color:#fff;border:none;border-radius:50px;padding:16px 28px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 8px 28px rgba(255,107,157,0.45);transition:all 0.25s;letter-spacing:0.5px"
+        onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 36px rgba(255,107,157,0.55)'"
+        onmouseout="this.style.transform='';this.style.boxShadow='0 8px 28px rgba(255,107,157,0.45)'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Ver en Instagram<br><span style="font-size:12px;font-weight:700;opacity:0.9">@nuvellabolsos</span>
+      </a>
+
+      <p style="font-size:12px;color:rgba(192,132,252,0.45);margin-top:20px">Los pedidos se hacen por DM directo 🤍</p>
+    </div>
   </div>
 </section>
 
@@ -1934,20 +2006,51 @@ const mascotas = [
 ];
 
 const series = [
-  { genre:'🏛️ Clásico Atemporal', title:'SOTUS: The Series', actors:'Krist & Singto', desc:'La madre de todas las series modernas de GMMTV. Historias de disciplina universitaria y romance lento. Un must absoluto.' },
-  { genre:'🏛️ Clásico Atemporal', title:'2gether: The Series', actors:'Win Metawin', desc:'El fenómeno que rompió internet. Ligera, musical y perfecta para desconectar del estrés.' },
-  { genre:'🏛️ Clásico Atemporal', title:'Dark Blue Kiss', actors:'Tay & New', desc:'Una mirada más madura a las relaciones y los celos, con una cinematografía azul preciosa.' },
-  { genre:'🎭 Calidad Cinematográfica', title:'Bad Buddy', actors:'Nanon & Ohm', desc:'Olvida el cliché de "enemigos a amantes" tradicional; es una obra maestra de la química y la dirección.' },
-  { genre:'🎭 Calidad Cinematográfica', title:'Not Me', actors:'Off & Gun', desc:'Política, justicia social, gemelos intercambiados y una estética oscura. Off y Gun en su punto máximo.' },
-  { genre:'🎭 Calidad Cinematográfica', title:'Last Twilight', actors:'Jimmy & Sea', desc:'Historia preciosa sobre la pérdida de la vista y encontrar luz en alguien más. Jimmy (el doctor) hace un trabajo increíble.' },
-  { genre:'🎭 Calidad Cinematográfica', title:'A Tale of Thousand Stars', actors:'Earth & Mix', desc:'Romance rural en las montañas. Visualmente poética y con una banda sonora mágica.' },
-  { genre:'🎒 Juventud & Música', title:'My School President', actors:'Gemini, Fourth, Winny & Satang', desc:'Como un abrazo cálido. Música pegadiza, humor sano y la energía arrolladora de los nuevos talentos.' },
-  { genre:'🎒 Juventud & Música', title:'The Gifted', actors:'Nanon & Chimon', desc:'No es BL. Es un thriller de superpoderes en una escuela secundaria. Te mantendrá al borde del asiento.' },
-  { genre:'🎒 Juventud & Música', title:'We Are', actors:'Pond, Phuwin, Winny, Satang, Aou & Boom', desc:'Perfecta para ver a muchos de tus favoritos interactuando en un ambiente universitario relajado.' },
-  { genre:'🔥 Historia Madura', title:'Only Friends', actors:'First, Khaotung, Force, Book & Mark', desc:'Un caos total de relaciones cruzadas, dramas en bares y decisiones cuestionables. Es adictiva.' },
-  { genre:'🔥 Historia Madura', title:'Wandee Goodday', actors:'Great & Inn', desc:'Comedia romántica con mucha química física y un toque divertido entre un boxeador y un cirujano.' },
-  { genre:'🌈 Diversidad GL', title:'23.5', actors:'Milk & Love', desc:'El primer gran éxito GL de GMMTV. Dulce, colorida y trata sobre el primer amor de forma encantadora.' },
-  { genre:'🌈 Diversidad', title:'F4 Thailand', actors:'Win Metawin & Nani', desc:'La versión tailandesa de Boys Over Flowers. Puro lujo, moda y drama de alto nivel.' }
+  { genre:'🏛️ Clásico', title:'SOTUS: The Series', actors:'Krist & Singto',
+    yt:'https://www.youtube.com/watch?v=TWRpfNqQHHg&list=PLasVAQp9UBpyrwLP3Y0wblcQYeqVjYrWM',
+    desc:'La serie sigue la historia de Kongpob, un estudiante de primer año de ingeniería quien al igual que sus compañeros debe pasar por el sistema SOTUS. En este, sus superiores de tercer año les imparten actividades, a menudo controversiales, para alcanzar los valores de la facultad. Es ahí donde conoce a Arthit, el líder de este grupo de novatadas, quien es acusado de extralimitarse con su poder. Por eso, Kongpob y Arthit chocan con frecuencia, pero al mismo tiempo parecen querer estar todo el tiempo orbitando alrededor del otro. ¿Podrán navegar a través de los sentimientos que parece crecer entre ellos, o la relación de superior y júnior los apartará cada vez más?' },
+  { genre:'🏛️ Clásico', title:'2gether: The Series', actors:'Win Metawin',
+    yt:'https://www.youtube.com/watch?v=80mLKoCzxE4',
+    desc:'2gether es una serie ambientada en la vida universitaria, y trata sobre Tine un chico apuesto y vanidoso el cual lleva su vida centrado en sus conquistas femeninas y en disfrutar con sus amigos, y Sarawat un chico con encanto, serio e introvertido hasta que se topa con Tine. Tine recibe una propuesta de noviazgo por parte de Green, otro compañero de la universidad, pero que Tine no está dispuesto a aceptar. Aquí empieza esta historia con Tine pidiendo encarecidamente a Sarawat que sea su novio falso, desencadenando situaciones hilarantes en ocasiones, cómicas y también tiernas.' },
+  { genre:'🏛️ Clásico', title:'Dark Blue Kiss', actors:'Tay & New',
+    yt:'https://www.youtube.com/watch?v=oLLk3iPTiC8&list=PLszepnkojZI5pgFDoEpjH8LFqthm6JR7j',
+    desc:'Kao y Pete tienen una relación de más de 3 años. Kao ha estado trabajando a tiempo parcial como tutor y Pete entrando a una competencia para ser modelo y siguiendo su fascinación por el agua. Cada vez más estables y enamorados, se han acercado tanto que Kao teme que su madre se entere de su relación porque tiene miedo a decepcionarla. Pronto, la madre de Kao le presenta a Non, hijo del director de su trabajo, que requiere clase de tutorías. Pero con Non enviando indirectas hacia Kao y provocando a Pete, alimentará su inseguridad y la relación se pondrá a prueba.' },
+  { genre:'🎭 Calidad', title:'Bad Buddy', actors:'Nanon & Ohm',
+    yt:'https://www.youtube.com/watch?v=-cLHD-KCeME&list=PLszepnkojZI6lCmTTYwOiavfvGAZg6_Bb',
+    desc:'Bad Buddy narra la historia de Pat y Pran, dos jóvenes cuyas familias están enfrentadas desde antes de que nacieran. Desde los negocios familiares hasta las dimensiones de sus casas que están al lado de la otra, todo es motivo de disputa para sus padres que esperan que ellos hagan lo mismo. En apariencia, Pat y Pran son enemigos acérrimos, pues incluso sus carreras universitarias se ven enfrentadas. Pero entre ellos existe una extraña obligada camaradería que pocos adivinarían que hay. Pero, ¿qué sucede cuando ambos deben trabajar juntos para remediar un daño mayor? Es ahí cuando Pat y Pran se darán cuenta que ellos quizás podrían no ser amigos, tal vez enemigos pero sin duda algo más que eso.' },
+  { genre:'🎭 Calidad', title:'Not Me', actors:'Off & Gun',
+    yt:'https://www.youtube.com/watch?v=Q91hKXjq_3s&list=PLzpba1RbGLRmgChuA9ZL5mvQl7E4VFviY',
+    desc:'Not Me narra la historia de los gemelos Black y White, dos chicos que fueron separados siendo jóvenes y que viven vidas completamente distintas. Pero cuando White regresa a Tailandia, descubre que su hermano fue víctima de un brutal ataque que lo deja malherido. Convencido por Todd, un amigo de la infancia de ambos, y al mejor estilo de Juego de Gemelas, White se transforma en Black para infiltrarse en la pandilla de la que hace parte su hermano para buscar al culpable. Ahí conoce a Sean, Gram y Yok, los posibles responsables de que su hermano se debata entre la vida y la muerte.' },
+  { genre:'🎭 Calidad', title:'Last Twilight', actors:'Jimmy & Sea',
+    yt:'https://www.youtube.com/watch?v=f7o-8XQtxKQ&list=PLszepnkojZI6WHRUbXqh_x0MpChCqkquA',
+    desc:'Last Twilight es una serie tailandesa de género BL sobre un protagonista con discapacidad visual y su cuidador. El protagonista es un atleta que se siente desmoralizado tras perder la vista. Su familia contrata a un asistente profesional para que le ayude con las tareas diarias. El nuevo empleado es un exconvicto de carácter severo. A diferencia de los demás, habla sin rodeos con su jefe y no siente lástima por él. A pesar de su choque inicial, crean un vínculo y aprenden a apoyarse mutuamente.' },
+  { genre:'🎭 Calidad', title:'A Tale of Thousand Stars', actors:'Earth & Mix',
+    yt:'https://www.youtube.com/watch?v=o-gaRz2AE_Y&list=PL5LWkbh1O8ZTQqbE8uHhWEn5irmrTDnut',
+    desc:'La historia sigue a Tian, un joven rico y despreocupado, quien luego de sufrir una afección cardiovascular recibe un trasplante de corazón tras un accidente. Pero aquí viene el giro: el corazón pertenecía a Torfun, una maestra voluntaria que soñaba con ayudar a una aldea remota. Atormentado por la culpa, Tian decide cumplir su sueño y se marcha a enseñar a la comunidad, donde se topa con Phupha, un guardabosques que teme amar a alguien que podría perder.' },
+  { genre:'🎒 Juventud & Música', title:'My School President', actors:'Gemini, Fourth, Winny & Satang',
+    yt:'https://www.youtube.com/watch?v=5MfQ9Npm2-w&list=PL5LWkbh1O8ZT2GJMXqnX4AGTee4GxvvEz',
+    desc:'La historia nos presenta a Gun, un joven que se encuentra en su último año de secundaria y se ha convertido en el representante del club de música, pero se encuentra con una situación complicada cuando el centro escolar decide ser más estricto con las actividades de los clubs y cerrar los clubs que no beneficien a la escuela. También conocemos a Tinn, quien se presenta a presidente del cuerpo estudiantil. Pero Tinn no lo hace ni por la popularidad ni por las responsabilidades, sino algo mucho más especial para él. ¿Cómo acabará esta historia? ¿Logrará sobrevivir el club de música?' },
+  { genre:'🎒 Juventud', title:'The Gifted', actors:'Nanon & Chimon',
+    yt:'https://www.youtube.com/watch?v=fwNfV6A1jn8&list=PLszepnkojZI6gXfF-ztOGLmQRlFAFAzSf',
+    desc:'La escuela tiene a sus alumnos clasificados en niveles, pero los más sobresalientes están en un programa especial llamado "Gifted", los cuales tienen más privilegios que el resto de la escuela. Estos alumnos no son simples sobresalientes, son más que eso, son excepcionales, y la escuela tiene un plan para cada uno de ellos. No es BL. Es un thriller centrado en una escuela secundaria. Te mantendrá al borde del asiento.' },
+  { genre:'🎒 Juventud & Música', title:'We Are', actors:'Pond, Phuwin, Winny, Satang, Aou & Boom',
+    yt:'https://www.youtube.com/watch?v=-8hwU9CdDhI&list=PLszepnkojZI6WAFVkQxS2SUPO0Q_RAi1W',
+    desc:'We Are sigue la historia de cuatro parejas de amigos universitarios. Por un lado tenemos a los rivales que terminan enamorados Peem (Phuwin Tangsakyuen) y Phum (Pond Naravit), quienes por azares del destino terminan odiándose a primera vista. Seguido a ellos encontramos a Toey (Satang Kittipop) y Q (Winny Thanawin), un mentor y un alumno que, aunque empiezan a tener sentimientos por el otro, no saben que ya se conocen desde hace tiempo...¿O sí? En cuanto a la tercera pareja, Tan (Aou Thanaboon) y Fang (Boom Tharatorn), son amigos desde hace mucho tiempo, aunque su inicio no haya sido el más fácil de todos. Años después Tan decide coquetear directamente con Fang, quien a pesar de parecer desinteresado se derrite de amor por Tan. Finalmente, Chain (Marc Natarit) y Pun (Poon Mitpakdee) son quienes la tienen más difícil. Chain siempre parece estar orbitando alrededor de Pun, quien no nota ninguno de los avances de Chain al estar concentrado en las relaciones de sus amigos. ¿Será su amor, y la amistad que han formado en el camino, tan fuerte como para sobrevivir a la siempre caótica etapa universitaria? Descúbrelo en esta comedia romántica que ya se encuentra disponible para maratonear.' },
+  { genre:'🔥 Historia Madura', title:'Only Friends', actors:'First, Khaotung, Force, Book & Mark',
+    yt:'https://www.youtube.com/watch?v=lLa-WBBa35s&list=PLV5Uas1T9809klCZpxeaper8Mk5IBNKO_',
+    desc:'Mew, Ray, Boston y Cheum son un grupo de amigos que estudian negocios y administran juntos un resort. Entre ellos empiezan a difuminar las líneas entre la amistad y algo más. Mew se ha centrado en sus estudios, sin reservar tiempo para las relaciones. Al enterarse de la inocencia de su amigo, Boston le presenta a Top. Lo que Boston pretendía que fuera algo de una noche para su amigo se convierte en el inicio de un noviazgo entre Mew y Top, sin embargo Boston no está contento con el giro de los acontecimientos. Por otra parte, Sand, un músico del bar que suele ir el grupo de amigos, quiere una relación exclusiva con Ray, pero Ray siente algo por Mew. El informático Nick encuentra contenido sexual en el teléfono de Boston y termina en una relación de amigos con beneficios con él, sin embargo, Nick quiere algo formal.' },
+  { genre:'🔥 Historia Madura', title:'Wandee Goodday', actors:'Great & Inn',
+    yt:'https://www.youtube.com/watch?v=gDAyPfBrEQs',
+    desc:'Debido a su corazón roto y a una noche de borrachera, el Dr. Wandee Laowatthana, pasa de ser reservado a ser alguien atrevido y termina enredándose con el luchador de Muay Thai Yoyak Phadetseuk; y, lo que inició como una aventura de una noche, terminó convirtiéndose en una relación de amigos con beneficios. Luego de una serie de acontecimientos ambos acuerdan tener una "falsa relación" para ayudar al Dr. Wandee en un proyecto. Y aunque era solamente una relación falsa, empiezan a surgir sentimientos más reales que ambos no se atreven a aceptar, aún cuando cada uno tiene a alguien más en su corazón. ¿Surgirán sentimientos más profundos? ¿Nacerá el amor verdadero de esta relación falsa entre estos dos?' },
+  { genre:'🌈 Diversidad GL', title:'23.5', actors:'Milk & Love',
+    yt:'https://www.youtube.com/watch?v=mdOlxH11WnQ&list=PLhz-ifJBwD1gNKr5jInB5xRbtV37hx4xa',
+    desc:'23.5 Degree The World Incline narra la historia de Ongsa (Milk Pansa), una chica tímida que termina cayendo rendida ante los encantos de la dulce y popular Sun (Love Pattranite). Ongsa no se atreve a declarar su amor, ya sea por su natural timidez o porque no cree que a Sun le pueda gustar una chica como ella, así que decide seguirla en secreto a través de una cuenta donde ha decidido llamarse "Earth". Sin embargo, un día Sun decide seguir de vuelta a Earth, empezando a compartir parte de su vida con la misteriosa persona que hay detrás de ella. Entre más lo hace, más llega a sentir que hay algo especial allí. ¿Qué pasará cuando se entere de que Ongsa es la persona con la que ha hablado todo este tiempo?' },
+  { genre:'🌈 Cliché muy entretenida', title:'F4 Thailand', actors:'Win Metawin & Nani',
+    yt:'https://www.youtube.com/watch?v=agmNpmlKT4c&list=PLeRC1JuIvh8uV1m_cx8UWaVSvx73n6P4e',
+    desc:'La historia cuenta cómo una chica normal por casualidades y circunstancias del destino acaba acudiendo a un exclusivo colegio donde nada es cómo ella imaginaría. En él se encontrará con el F4, los cuatro chicos más poderosos y populares de la escuela, pero ella no tendrá ningún problema en hacerles frente.' },
+  { genre:'🌈 Interesante', title:'Pluto', actors:'NamtanFilm',
+    yt:'https://www.youtube.com/watch?v=cBq6p5lMxvg&list=PLWndXcgXa1TaXCoyF_RFFxYgnLKeN6EDH',
+    desc:'Pluto sigue la historia de Ai-oon, la gemela menos exitosa de Ob-oom, quien recibe una inesperada petición en la noche de la boda de su hermana: terminar la relación que mantiene en secreto con su amante mientras ella y su esposo Paul están de luna de miel. Sin embargo, un accidente deja a Paul muerto y a Ob-oom en coma, y cuando Ai-oon decide cumplir la petición, descubre que la amante de su hermana es May, una mujer quien además ha quedado ciega, lo que la hace dudar de su capacidad para realizar la tarea.' }
 ];
 
 // ===================== STATE =====================
@@ -1964,7 +2067,95 @@ document.addEventListener('DOMContentLoaded', () => {
   renderMascotas();
   refreshAlbumProgress();
   renderSeries();
+  initActorDelDia();
 });
+
+
+// ===================== 🔊 SONIDOS KAWAII =====================
+const SFX = (() => {
+  let ctx = null;
+  function getCtx() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  function playTone(freq, type, startVol, endVol, dur, startTime, dest) {
+    const ac = getCtx();
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.connect(gain);
+    gain.connect(dest || ac.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ac.currentTime + startTime);
+    gain.gain.setValueAtTime(startVol, ac.currentTime + startTime);
+    gain.gain.exponentialRampToValueAtTime(endVol, ac.currentTime + startTime + dur);
+    osc.start(ac.currentTime + startTime);
+    osc.stop(ac.currentTime + startTime + dur + 0.01);
+  }
+
+  // 💕 Match de ship — arpeggio de amor sube y termina con brillo
+  function shipMatch() {
+    const notes = [523, 659, 784, 1047, 1319];
+    notes.forEach((f, i) => playTone(f, 'sine', 0.18, 0.001, 0.18, i * 0.10));
+    // shimmer final
+    [1047, 1319, 1568].forEach((f, i) => playTone(f, 'triangle', 0.10, 0.001, 0.28, 0.52 + i * 0.07));
+  }
+
+  // 💔 No match — bajada triste cute
+  function shipNoMatch() {
+    [440, 392, 349, 294].forEach((f, i) => playTone(f, 'sine', 0.14, 0.001, 0.22, i * 0.09));
+  }
+
+  // 🎉 Desbloquear mascota — fanfarria corta kawaii
+  function unlock() {
+    [523, 659, 784, 1047].forEach((f, i) => playTone(f, 'triangle', 0.16, 0.001, 0.22, i * 0.08));
+    setTimeout(() => {
+      [1047, 1319, 1568, 2093].forEach((f, i) => playTone(f, 'sine', 0.12, 0.001, 0.20, i * 0.06));
+    }, 360);
+  }
+
+  // ✨ Abrir modal / tarjeta — pop suave ascendente
+  function open() {
+    playTone(600, 'sine', 0.10, 0.001, 0.12, 0);
+    playTone(900, 'sine', 0.08, 0.001, 0.10, 0.07);
+    playTone(1200, 'triangle', 0.06, 0.001, 0.12, 0.13);
+  }
+
+  // 🔕 Cerrar modal / tarjeta — pop suave descendente
+  function close() {
+    playTone(900, 'sine', 0.08, 0.001, 0.10, 0);
+    playTone(600, 'sine', 0.07, 0.001, 0.10, 0.07);
+  }
+
+  // 🎰 Ruleta girando — ticker mecánico kawaii con aceleración
+  let _rouletteInterval = null;
+  function rouletteStart() {
+    let tick = 0;
+    const ac = getCtx();
+    _rouletteInterval = setInterval(() => {
+      tick++;
+      // Accelerating tempo: starts slow, speeds up
+      const freq = 280 + (tick * 4);
+      const n = ac.createOscillator();
+      const g = ac.createGain();
+      n.connect(g); g.connect(ac.destination);
+      n.type = 'square';
+      n.frequency.value = Math.min(freq, 600);
+      g.gain.setValueAtTime(0.06, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.06);
+      n.start(ac.currentTime);
+      n.stop(ac.currentTime + 0.07);
+    }, Math.max(60, 180 - tick * 3));
+    // Auto stop after 3.5s
+    setTimeout(() => rouletteStop(), 3500);
+  }
+  function rouletteStop() {
+    if (_rouletteInterval) { clearInterval(_rouletteInterval); _rouletteInterval = null; }
+  }
+
+  return { shipMatch, shipNoMatch, unlock, open, close, rouletteStart, rouletteStop };
+})();
 
 // ===================== STARS =====================
 function createStars() {
@@ -1985,6 +2176,7 @@ function showSection(id) {
   document.getElementById('section-'+id).classList.add('active');
   event.target.classList.add('active');
   if (id === 'zodiac') requestAnimationFrame(() => initGraph());
+  if (id === 'actores') setTimeout(() => initActorDelDia(), 50);
 }
 
 // ===================== ACTOR GRID (MATCHER) =====================
@@ -2185,9 +2377,11 @@ function _doMatchReveal() {
     `;
     document.getElementById('mascotResult').className='mascot-result show';
     launchConfetti(isSpecial ? 200 : 120);
+    SFX.shipMatch();
   } else {
     document.getElementById('noMatch').className='no-match show';
     launchSadConfetti();
+    SFX.shipNoMatch();
   }
 }
 
@@ -2227,6 +2421,118 @@ function launchSadConfetti() {
   }
   setTimeout(()=>container.innerHTML='',6000);
 }
+// ===================== ACTOR DEL DIA =====================
+const ACTOR_FACTS = {
+  'Win Metawin': 'Fundó su primera marca de moda a los 20 años y fue incluido en Forbes 30 Under 30 Asia. 🏆',
+  'Nanon Korapat': 'Dirige sus propios videomusicales y ganó el Asian Academy Creative Awards. 🎬',
+  'Winny Thanawin': 'Toca el bajo en bandas independientes fuera de sus proyectos de actuación. 🎸',
+  'Satang Kittiphop': 'Debutó en concursos de canto antes de convertirse en actor. 🎵',
+  'Force Jiratchapong': 'Es embajador de marcas de fitness y tiene una rutina de entrenamiento muy seguida. 💪',
+  'Book Kasidet': 'Formó parte de un grupo idol de cocina llamado Cute Chef antes de actuar. 👨‍🍳',
+  'Milk Pansa': 'Protagonizó la primera serie GL principal de GMMTV, haciendo historia. 🏳️‍🌈',
+  'Love Pattranite': 'Es dueña de su propia marca de cosméticos llamada TWENTY WENDY. 💄',
+  'First Kanaphan': 'Ha ganado múltiples premios a la mejor química actoral junto a Khaotung. 🏅',
+  'Khaotung Thanawat': 'Es considerado uno de los mejores actores dramáticos y vocalistas de GMMTV. 🎭',
+  'Jimmy Jitaraphol': 'Es dermatólogo profesional titulado además de actor de tiempo completo. 🩺',
+  'Sea Tawinan': 'Fue jugador destacado de bádminton antes de dedicarse completamente a la actuación. 🏸',
+  'Namtan Tipnaree': 'Fue nominada a Mejor Actriz en los Asian Television Awards. ⭐',
+  'Film Rachanun': 'Ganó el concurso GO ON GIRL & GUY Star Search que la lanzó al estrellato. 🏆',
+  'Tay Tawan': 'Es reconocido fotógrafo y presentador además de actor y embajador de Loewe. 📸',
+  'New Thitipoom': 'Tiene una maestría en Comercio y es exitoso empresario gastronómico. 🍽️',
+  'Off Jumpol': 'Es dueño de la marca de moda urbana "Land of Something". 👗',
+  'Gun Atthaphan': 'Fue niño actor y ganó el Best Supporting Actor en Asian Television Awards. 🎬',
+  'Earth Pirapat': 'Es apasionado de las artes visuales y la pintura, y muy activo en obras de caridad. 🎨',
+  'Mix Sahaphap': 'Estudia Medicina Veterinaria mientras actúa a tiempo completo. 🐾',
+  'Pond Naravit': 'Es bailarín excepcional y uno de los mejores performers en conciertos en vivo. 💃',
+  'Phuwin': 'Hace doblaje de voz para películas de Disney en tailandés. 🎙️',
+  'Joong Archen': 'Creció en Turquía y habla varios idiomas, incluyendo turco y tailandés. 🌍',
+  'Dunk Natachai': 'Estudió Ingeniería de Software mientras debutaba como protagonista. 💻',
+  'Gemini Norawit': 'Ha llenado estadios en conciertos y es embajador de la marca Zegna. 🏟️',
+  'Fourth Nattawat': 'Ganó el premio Mejor Actor de Reparto en múltiples ceremonias. 🌟',
+  'Mark Pakin': 'Fue atleta nacional de bádminton con medallas internacionales antes de actuar. 🥇',
+  'Ohm Pawat': 'Es conocido por su método de actuación y su amor por el muñeco Olaf. ⛄',
+  'Perth Tanapon': 'Es cantante de rock además de actor, con una banda de seguidores internacionales. 🎸',
+  'Santa Pongsapak': 'Es un destacado bailarín formado en estudio antes de su debut actoral. 💫',
+  'Krist Perawat': 'Tiene varios álbumes musicales propios y ha ganado premios a la trayectoria joven. 🎶',
+  'Singto Prachaya': 'Se graduó en Comunicación y es uno de los actores más respetados de la industria. 📚',
+  'Boun Noppanut': 'Tiene su propia marca de accesorios que lanzó antes de unirse a GMMTV. 💍',
+  'Prem Warut': 'Juega golf a nivel profesional y es muy reconocido en Japón y China. ⛳',
+  'William Jakrapatr': 'Es la voz principal de LYKN y fue considerado una de las mejores voces jóvenes. 🎤',
+  'Est Supha': 'Es nadador competitivo y atleta destacado además de actor y modelo. 🏊',
+  'Junior Panachai': 'Tiene formación académica sólida y era actor de Nadao Bangkok antes de GMMTV. 📖',
+  'Mark Jiruntanin': 'Su química con Junior en Cherry Magic Thailand lo convirtió en sensación internacional. 💕',
+  'Sea Dechchart': 'Es una de las promesas más jóvenes del pop tailandés y los dramas escolares. 🌟',
+  'Keen Suwijak': 'Protagonizó la serie musical Only Boo! y es revelación vocal del año 2024. 🎵',
+  'Emi Thasorn': 'Es reconocida por su estilo visual único y talento en historias de suspenso. 🦋',
+  'Bonnie Phakapohn': 'Es popular en redes sociales por su sentido estético y contenido de moda. ✨',
+  'Joss Way-ar': 'Es embajador de marcas de fitness y conocido como el "hombre de acción" de GMMTV. 💪',
+  'Gawin Caskey': 'Es el cantante principal de temas icónicos de GMMTV y toca en una banda de rock. 🎸',
+  'Aou Thanaboon': 'Es conocido como el "rey de los roles de reparto" que dio el salto a protagónico. 👑',
+  'Boom Tharatorn': 'Es muy querido por fans por su personalidad amable y estable dentro y fuera de cámara. 💙',
+  'Nani Hirunkit': 'Es modelo de alta costura con una de las estéticas más distintivas de la empresa. 👔',
+  'Sky Wongravee': 'Es actor de cine premiado y uno de los rostros más comerciales de GMMTV. 🎥',
+  'Great Sapol': 'Es conocido como el "actor de élite" por su gran técnica dramática y físico atlético. 🏋️',
+  'Inn Sarin': 'Es arquitecto de profesión y exitoso dueño de panaderías y cafeterías. ☕',
+  'Chimon Wachirawit': 'Ha actuado desde adolescente y tiene una de las trayectorias más largas de GMMTV. 📅',
+  'Leng Thanaphon': 'Es modelo profesional que causó gran impacto por su frescura al debutar como actor. 🌟',
+  'Lego': 'Es considerado un niño prodigio de la danza y el bailarín principal del grupo LYKN. 🕺',
+  'Nut': 'Destaca por su estabilidad vocal en presentaciones en vivo de LYKN. 🎵',
+  'Hong': 'Aporta el visual y la energía escénica al grupo LYKN con formación en artes. 💎',
+  'Tui': 'Es el rapero y maknae (el más joven) de LYKN, conocido por improvisar en el escenario. 🎤',
+};
+
+let currentActorDelDia = null;
+
+function initActorDelDia() {
+  const today = new Date().toDateString();
+  const stored = sessionStorage.getItem('gmmtv_add');
+  let actor;
+  if (stored) {
+    try {
+      const p = JSON.parse(stored);
+      if (p.date === today) {
+        actor = actors.find(a => a.name === p.name);
+      }
+    } catch(e) {}
+  }
+  if (!actor) {
+    actor = actors[Math.floor(Math.random() * actors.length)];
+    sessionStorage.setItem('gmmtv_add', JSON.stringify({ date: today, name: actor.name }));
+  }
+  renderActorDelDia(actor);
+}
+
+function renderActorDelDia(actor) {
+  currentActorDelDia = actor;
+  const emoji = document.getElementById('addEmoji');
+  const name = document.getElementById('addName');
+  const real = document.getElementById('addReal');
+  const badges = document.getElementById('addBadges');
+  const fact = document.getElementById('addFact');
+  if (!emoji) return;
+  // Animate in
+  const box = document.getElementById('actorDelDia');
+  box.style.opacity = '0';
+  box.style.transform = 'translateY(10px)';
+  setTimeout(() => {
+    emoji.textContent = getActorMascotaEmoji(actor.name);
+    name.textContent = actor.name;
+    real.textContent = actor.real + ' · 🎂 ' + actor.birth;
+    badges.innerHTML = `<span class="badge badge-zodiac">${ZODIAC_SYMBOLS[actor.sign]} ${actor.sign}</span><span class="badge badge-ship">💕 ${actor.ship}</span>${actor.group!=='GMMTV'?`<span class="badge badge-group">🎵 ${actor.group}</span>`:''}`;
+    fact.textContent = ACTOR_FACTS[actor.name] || actor.desc;
+    box.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    box.style.opacity = '1';
+    box.style.transform = 'translateY(0)';
+  }, 50);
+}
+
+function newActorDelDia() {
+  let next;
+  do { next = actors[Math.floor(Math.random() * actors.length)]; }
+  while (next === currentActorDelDia);
+  renderActorDelDia(next);
+}
+
 // ===================== ACTORS LIST =====================
 let activeZodiacFilter = '';
 
@@ -2277,7 +2583,7 @@ function filterActorCards() {
   renderActorsList(document.getElementById('searchActors2').value, activeZodiacFilter);
 }
 
-function toggleActorCard(el) { el.classList.toggle('open'); }
+function toggleActorCard(el) { el.classList.toggle('open'); if(el.classList.contains('open')) SFX.open(); else SFX.close(); }
 
 // ===================== MASCOTAS =====================
 // ===================== MASCOTAS ALBUM =====================
@@ -2299,6 +2605,7 @@ function unlockMascota(name) {
     unlockedMascotas.add(idx);
     saveUnlocked(unlockedMascotas);
     refreshAlbumProgress();
+    SFX.unlock();
     // Animate the newly unlocked tile if album is visible
     const tile = document.querySelector(`.mascota-tile[data-idx="${idx}"]`);
     if (tile) {
@@ -2386,6 +2693,7 @@ function filterMascotas(type, el) {
 
 // ===================== MASCOTA POPUP =====================
 function openMascotaModal(idx) {
+  SFX.open();
   const m = mascotas[idx];
   const statusColors = {active:'rgba(52,211,153,0.15)',inactive:'rgba(251,191,36,0.15)',special:'rgba(192,132,252,0.15)'};
   const statusText = {active:'✅ Ship Activo',inactive:'💛 Dupla Separada',special:'✨ Mascota Especial'};
@@ -3188,8 +3496,8 @@ function buildLegend() {
 // ===================== SERIES =====================
 function renderSeries() {
   const grid = document.getElementById('seriesGrid');
-  grid.innerHTML = series.map(s=>`
-    <div class="series-card">
+  grid.innerHTML = series.map((s,i)=>`
+    <div class="series-card" onclick="openSeriesModal(${i})">
       <div class="series-genre">${s.genre}</div>
       <div class="series-title">${s.title}</div>
       <div class="series-actors">👥 ${s.actors}</div>
@@ -3198,9 +3506,30 @@ function renderSeries() {
   `).join('');
 }
 
+function openSeriesModal(idx) {
+  SFX.open();
+  const s = series[idx];
+  document.getElementById('seriesModalContent').innerHTML = `
+    <div style="margin-bottom:6px">
+      <span style="font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green)">${s.genre}</span>
+    </div>
+    <h2 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.2">${s.title}</h2>
+    <div style="font-size:13px;color:var(--pink);font-weight:700;margin-bottom:18px">👥 ${s.actors}</div>
+    <p style="font-size:14px;color:rgba(240,230,255,0.85);line-height:1.8;margin-bottom:24px">${s.desc}</p>
+    ${s.yt ? `<a href="${s.yt}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ff0000,#cc0000);color:#fff;border:none;border-radius:14px;padding:12px 22px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;text-decoration:none;transition:all 0.2s;box-shadow:0 4px 16px rgba(255,0,0,0.3)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,0,0,0.4)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(255,0,0,0.3)'">▶ Ver en YouTube</a>` : ''}
+  `;
+  const modal = document.getElementById('seriesModal');
+  modal.style.display = 'flex';
+}
+
+function closeSeriesModal() {
+  SFX.close();
+  document.getElementById('seriesModal').style.display = 'none';
+}
+
 // ===================== MODAL =====================
 function closeModal(e) {
-  if(e.target.id==='modal') document.getElementById('modal').classList.remove('show');
+  if(e.target.id==='modal') { SFX.close(); document.getElementById('modal').classList.remove('show'); }
 }
 
 // ===================== SHIP ROULETTE =====================
@@ -3213,6 +3542,7 @@ let rouletteStop2 = null;
 function startRoulette() {
   if (rouletteRunning) return;
   rouletteRunning = true;
+  SFX.rouletteStart();
 
   // Reset result area
   resetResult();
@@ -3296,6 +3626,7 @@ function revealRouletteResult(idx1, idx2, finalA, finalB) {
 
   if (found) {
     label.innerHTML = `<span style="color:var(--pink)">💕 ¡Ship encontrado! — ${found.name}</span>`;
+    SFX.shipMatch();
     // 🔓 Unlock mascota in album
     unlockMascotaByShipKey(finalA.name, finalB.name);
     // Load into main slots and trigger match animation
@@ -3307,6 +3638,7 @@ function revealRouletteResult(idx1, idx2, finalA, finalB) {
   } else {
     label.innerHTML = `<span style="color:var(--muted)">💔 ¡Sin ship! Intenta otra vez</span>`;
     launchSadConfetti();
+    SFX.shipNoMatch();
     const display = document.getElementById('rouletteDisplay');
     display.style.animation = 'rouletteShake 0.5s ease';
     setTimeout(() => { display.style.animation = ''; }, 500);
@@ -3320,6 +3652,122 @@ function revealRouletteResult(idx1, idx2, finalA, finalB) {
     btn.textContent = '🎰 ¡Sorpréndeme!';
   }, 1200);
 }
+</script>
+
+<!-- ══ BANNER NUVELLA ══ -->
+<style>
+  #nuvella-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: linear-gradient(90deg, #1a0a2e, #2d1060, #1a0a2e);
+    border-top: 1px solid rgba(192,132,252,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 -4px 20px rgba(192,132,252,0.15);
+    animation: bannerSlideIn 0.4s ease;
+  }
+  @keyframes bannerSlideIn {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  #nuvella-banner .nb-text {
+    font-size: 13px;
+    color: #e0d0ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #nuvella-banner .nb-text span {
+    color: #c084fc;
+    font-weight: 800;
+  }
+  #nuvella-banner .nb-btn {
+    background: linear-gradient(135deg, #ff6b9d, #c084fc);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  #nuvella-banner .nb-btn:hover { opacity: 0.88; transform: scale(1.04); }
+  #nuvella-banner .nb-close {
+    background: none;
+    border: 1px solid rgba(192,132,252,0.4);
+    color: #9370db;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+    padding: 0;
+  }
+  #nuvella-banner .nb-close:hover { background: rgba(192,132,252,0.2); color: #fff; }
+
+  #nuvella-reopen {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    z-index: 9998;
+    background: linear-gradient(135deg, #ff6b9d, #c084fc);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(192,132,252,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+  #nuvella-reopen:hover { transform: scale(1.1); }
+</style>
+
+<div id="nuvella-banner">
+  <p class="nb-text">👜 Visita mi tienda <span>@nuvellabolsos</span> — bolsos únicos para ti</p>
+  <button class="nb-btn" onclick="openTiendaTab()">Ver tienda ✨</button>
+  <button class="nb-close" onclick="closeBanner()" title="Cerrar">✕</button>
+</div>
+
+<button id="nuvella-reopen" onclick="openBanner()" title="Ver tienda">👜</button>
+
+<script>
+  function openTiendaTab() {
+    // Click the Tienda tab button
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(b => { if(b.textContent.includes('Tienda')) b.click(); });
+    closeBanner();
+  }
+  function closeBanner() {
+    document.getElementById('nuvella-banner').style.display = 'none';
+    const btn = document.getElementById('nuvella-reopen');
+    btn.style.display = 'flex';
+  }
+  function openBanner() {
+    document.getElementById('nuvella-banner').style.display = 'flex';
+    document.getElementById('nuvella-reopen').style.display = 'none';
+  }
 </script>
 </body>
 </html>
